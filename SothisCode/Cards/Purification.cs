@@ -26,7 +26,7 @@ public class Purification : SothisCard
         ArgumentNullException.ThrowIfNull(play.Target, "cardPlay.Target");
         if (play.Target.Side == CombatSide.Enemy)
         {
-            await DamageCmd.Attack(card.DynamicVars._vars["Purify"].BaseValue).FromCard((CardModel) card).Targeting(play.Target).WithHitFx("vfx/vfx_attack_slash").Execute(choiceContext);
+            await DamageCmd.Attack(card.DynamicVars._vars["Purify"].BaseValue).FromCard((CardModel) card, play).Targeting(play.Target).WithHitFx("vfx/vfx_attack_slash").Execute(choiceContext);
         }
         else
         {

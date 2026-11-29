@@ -25,9 +25,9 @@ public class PurgingEruption : SothisCard
     {
         PurgingEruption card = this;
         ArgumentNullException.ThrowIfNull(play.Target);
-        AfflictionEnemy? afflictionEnemy = await PowerCmd.Apply<AfflictionEnemy>(play.Target, card.DynamicVars._vars["Affliction"].BaseValue, card.Owner.Creature, (CardModel) card);
+        AfflictionEnemy? afflictionEnemy = await PowerCmd.Apply<AfflictionEnemy>(choiceContext, play.Target, card.DynamicVars._vars["Affliction"].BaseValue, card.Owner.Creature, (CardModel) card);
         if (afflictionEnemy is not { Amount: > 0 }) return;
-        await DamageCmd.Attack(card.DynamicVars.Damage.BaseValue).WithHitCount(afflictionEnemy.Amount).FromCard((CardModel) card).Targeting(play.Target).WithHitFx("vfx/vfx_attack_slash").Execute(choiceContext);
+        await DamageCmd.Attack(card.DynamicVars.Damage.BaseValue).WithHitCount(afflictionEnemy.Amount).FromCard((CardModel) card, play).Targeting(play.Target).WithHitFx("vfx/vfx_attack_slash").Execute(choiceContext);
     }
 
     protected override void OnUpgrade()

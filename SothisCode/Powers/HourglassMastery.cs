@@ -38,7 +38,7 @@ public class HourglassMastery : SothisPower
         CardCmd.ApplyKeyword(clone, CardKeyword.Exhaust);
         CardCmd.ApplyKeyword(clone, CardKeyword.Ethereal);
         clone.EnergyCost.SetUntilPlayed(0);
-        await CardPileCmd.AddGeneratedCardToCombat(clone, PileType.Hand, true);
+        await CardPileCmd.AddGeneratedCardToCombat(clone, PileType.Hand, this.Owner.Player);
         await PowerCmd.Decrement(this);
     }
 }

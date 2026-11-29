@@ -35,11 +35,11 @@ public class BalancedSonata : SothisCard
         await CreatureCmd.TriggerAnim(cardSource.Owner.Creature, "Cast", cardSource.Owner.Character.CastAnimDelay);
         foreach (Creature hittableEnemy in (IEnumerable<Creature>) cardSource.CombatState.HittableEnemies)
         {
-            await PowerCmd.Apply<ReliefEnemy>(hittableEnemy, cardSource.DynamicVars["Relief"].BaseValue, cardSource.Owner.Creature, (CardModel) cardSource);
-            await PowerCmd.Apply<AfflictionEnemy>(hittableEnemy, cardSource.DynamicVars["Affliction"].BaseValue, cardSource.Owner.Creature, (CardModel) cardSource);
+            await PowerCmd.Apply<ReliefEnemy>(choiceContext, hittableEnemy, cardSource.DynamicVars["Relief"].BaseValue, cardSource.Owner.Creature, (CardModel) cardSource);
+            await PowerCmd.Apply<AfflictionEnemy>(choiceContext, hittableEnemy, cardSource.DynamicVars["Affliction"].BaseValue, cardSource.Owner.Creature, (CardModel) cardSource);
         }
-        await PowerCmd.Apply<ReliefAlly>(cardSource.Owner.Creature, cardSource.DynamicVars["Relief"].BaseValue, cardSource.Owner.Creature, (CardModel) cardSource);
-        await PowerCmd.Apply<AfflictionAlly>(cardSource.Owner.Creature, cardSource.DynamicVars["Affliction"].BaseValue, cardSource.Owner.Creature, (CardModel) cardSource);
+        await PowerCmd.Apply<ReliefAlly>(choiceContext, cardSource.Owner.Creature, cardSource.DynamicVars["Relief"].BaseValue, cardSource.Owner.Creature, (CardModel) cardSource);
+        await PowerCmd.Apply<AfflictionAlly>(choiceContext, cardSource.Owner.Creature, cardSource.DynamicVars["Affliction"].BaseValue, cardSource.Owner.Creature, (CardModel) cardSource);
     }
     
     protected override void OnUpgrade() => this.DynamicVars._vars["Relief"].UpgradeValueBy(2M);

@@ -24,7 +24,7 @@ public class Concentration : SothisCard
     protected override async Task OnPlay(MegaCrit.Sts2.Core.GameActions.Multiplayer.PlayerChoiceContext choiceContext, CardPlay play)
     {
         Concentration card = this;
-        await PowerCmd.Apply<ConcentrationPower>(card.Owner.Creature, card.DynamicVars["Concentration"].BaseValue, card.Owner.Creature, (CardModel) card);
+        await PowerCmd.Apply<ConcentrationPower>(choiceContext, card.Owner.Creature, card.DynamicVars["Concentration"].BaseValue, card.Owner.Creature, (CardModel) card);
     }
 
     protected override void OnUpgrade() => this.DynamicVars._vars["Concentration"].UpgradeValueBy(1M);

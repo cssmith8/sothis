@@ -47,11 +47,11 @@ public class SandsOfTime : SothisPower
         CardCmd.ApplyKeyword(clone, CardKeyword.Exhaust);
         CardCmd.ApplyKeyword(clone, CardKeyword.Ethereal);
         clone.EnergyCost.SetUntilPlayed(0);
-        await CardPileCmd.AddGeneratedCardToCombat(clone, PileType.Hand, true);
+        await CardPileCmd.AddGeneratedCardToCombat(clone, PileType.Hand, this.Owner.Player);
 
         int offset = 5;
         if (Amount < offset) offset = Amount;
-        await PowerCmd.ModifyAmount(this, 0M - offset, null, null);
+        await PowerCmd.ModifyAmount(choiceContext, this, 0M - offset, null, null);
     }
 
     //this only runs when you get it for the first time
@@ -60,7 +60,7 @@ public class SandsOfTime : SothisPower
         MegaCrit.Sts2.Core.Logging.Log.Info("Applied SandsOfTime");
         if (Amount > 50)
         {
-            await PowerCmd.ModifyAmount(this, 50M - Amount, null, null);
+            await PowerCmd.ModifyAmount(new ThrowingPlayerChoiceContext(), this, 50M - Amount, null, null);
         }
     }
 }

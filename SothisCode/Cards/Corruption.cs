@@ -33,17 +33,17 @@ public class Corruption : SothisCard
         }
         else
         {
-            await DamageCmd.Attack(card.DynamicVars._vars["Corrupt"]._baseValue).FromCard((CardModel) card).Targeting(play.Target).WithHitFx("vfx/vfx_attack_slash").Execute(choiceContext);
+            await DamageCmd.Attack(card.DynamicVars._vars["Corrupt"]._baseValue).FromCard((CardModel) card, play).Targeting(play.Target).WithHitFx("vfx/vfx_attack_slash").Execute(choiceContext);
         }
         await CardPileCmd.Draw(choiceContext, card.DynamicVars.Cards.BaseValue, card.Owner);
     }
     
     public override bool HasTurnEndInHandEffect => true;
 
-    public override async Task OnTurnEndInHand(PlayerChoiceContext choiceContext)
+    protected override async Task OnTurnEndInHand(PlayerChoiceContext choiceContext)
     {
         Corruption cardSource = this;
-        await CreatureCmd.Damage(choiceContext, cardSource.Owner.Creature, cardSource.DynamicVars._vars["Corrupt"]._baseValue, new ValueProp(), (CardModel) cardSource);
+        await CreatureCmd.Damage(choiceContext, cardSource.Owner.Creature, cardSource.DynamicVars._vars["Corrupt"]._baseValue, new ValueProp(), (CardModel) cardSource, null);
     }
     
     protected override void OnUpgrade() => this.DynamicVars._vars["Corrupt"].UpgradeValueBy(-2M);
