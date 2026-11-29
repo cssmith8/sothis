@@ -17,9 +17,7 @@ public class BehenianHowl : SothisCard
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         (IEnumerable<DynamicVar>)
         [
-            (DynamicVar) new DynamicVar("Stacks", 2M),
-            (DynamicVar) new SoulHeatVar(0M),
-            (DynamicVar) new SandsOfTimeVar(0M)
+            (DynamicVar) new DynamicVar("Stacks", 2M)
         ];
 
     protected override async Task OnPlay(MegaCrit.Sts2.Core.GameActions.Multiplayer.PlayerChoiceContext choiceContext, CardPlay play)
@@ -27,7 +25,19 @@ public class BehenianHowl : SothisCard
         BehenianHowl card = this;
         SoulHeat soulHeat = GetSoulHeat();
         int stacks = card.DynamicVars._vars["Stacks"].IntValue;
-        int amount = soulHeat.Amount * stacks;
+        int desired = soulHeat.Amount * stacks;
+
+        // Cap Sands of Time at 50 stacks; ignore anything that would exceed it.
+        int current = 0;
+        foreach (PowerModel power in card.Owner.Creature.Powers)
+        {
+            if (power is SandsOfTime sandsOfTime)
+            {
+                current = sandsOfTime.Amount;
+                break;
+            }
+        }
+        int amount = Math.Min(desired, Math.Max(0, 50 - current));
         await CreatureCmd.TriggerAnim(card.Owner.Creature, "Cast", card.Owner.Character.CastAnimDelay);
         if (amount > 0)
         {
