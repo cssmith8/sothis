@@ -29,9 +29,9 @@ public class Conflagration : SothisCard
         IReadOnlyList<Creature> hittableEnemies = card.Owner.Creature.CombatState.HittableEnemies;
         Creature? target = card.Owner.RunState.Rng.CombatTargets.NextItem<Creature>((IEnumerable<Creature>) hittableEnemies);
         if (target == null) return;
-        AfflictionEnemy? afflictionEnemy = await PowerCmd.Apply<AfflictionEnemy>(target, card.DynamicVars._vars["Affliction"].BaseValue, card.Owner.Creature, (CardModel) card);
+        AfflictionEnemy? afflictionEnemy = await PowerCmd.Apply<AfflictionEnemy>(choiceContext, target, card.DynamicVars._vars["Affliction"].BaseValue, card.Owner.Creature, (CardModel) card);
         if (afflictionEnemy is not { Amount: > 0 }) return;
-        await DamageCmd.Attack(card.DynamicVars._vars["Factor"].BaseValue * afflictionEnemy.Amount).FromCard((CardModel) card).TargetingAllOpponents(card.CombatState).WithHitFx("vfx/vfx_attack_slash").Execute(choiceContext);
+        await DamageCmd.Attack(card.DynamicVars._vars["Factor"].BaseValue * afflictionEnemy.Amount).FromCard((CardModel) card, play).TargetingAllOpponents(card.CombatState).WithHitFx("vfx/vfx_attack_slash").Execute(choiceContext);
     }
 
     protected override void OnUpgrade()

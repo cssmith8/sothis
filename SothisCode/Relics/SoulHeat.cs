@@ -74,7 +74,7 @@ public class SoulHeat : SothisRelic
         return Task.CompletedTask;
     }
     
-    public override async Task AfterTurnEnd(PlayerChoiceContext choiceContext, CombatSide side)
+    public override async Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
     {
         if (side == CombatSide.Player) return;
         foreach (PowerModel power in this.Owner.Creature.Powers)
@@ -108,6 +108,7 @@ public class SoulHeat : SothisRelic
     }
     
     public override Task AfterPowerAmountChanged(
+        PlayerChoiceContext choiceContext,
         PowerModel power,
         Decimal amount,
         Creature? applier,

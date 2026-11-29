@@ -36,15 +36,15 @@ public class FlammableChakramPower : SothisPower
         }
         if (target.Side == CombatSide.Enemy)
         {
-            await PowerCmd.Apply<ReliefEnemy>(target, power.Amount, power.Owner, null);
+            await PowerCmd.Apply<ReliefEnemy>(choiceContext, target, power.Amount, power.Owner, null);
         }
         else
         {
-            await PowerCmd.Apply<ReliefAlly>(target, power.Amount, power.Owner, null);
+            await PowerCmd.Apply<ReliefAlly>(choiceContext, target, power.Amount, power.Owner, null);
         }
     }
 
-    public override async Task AfterTurnEnd(PlayerChoiceContext choiceContext, CombatSide side)
+    public override async Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
     {
         if (side != CombatSide.Enemy)
             return;

@@ -27,11 +27,11 @@ public class MinorRelief : SothisCard
         await CreatureCmd.TriggerAnim(card.Owner.Creature, "Cast", card.Owner.Character.CastAnimDelay);
         if (play.Target.Side == CombatSide.Enemy)
         {
-            await PowerCmd.Apply<ReliefEnemy>(play.Target, card.DynamicVars._vars["Relief"].BaseValue, card.Owner.Creature, (CardModel) card);
+            await PowerCmd.Apply<ReliefEnemy>(choiceContext, play.Target, card.DynamicVars._vars["Relief"].BaseValue, card.Owner.Creature, (CardModel) card);
         }
         else
         {
-            await PowerCmd.Apply<ReliefAlly>(play.Target, card.DynamicVars._vars["Relief"].BaseValue, card.Owner.Creature, (CardModel) card);
+            await PowerCmd.Apply<ReliefAlly>(choiceContext, play.Target, card.DynamicVars._vars["Relief"].BaseValue, card.Owner.Creature, (CardModel) card);
         }
     }
     

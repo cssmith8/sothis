@@ -23,7 +23,7 @@ public class DistortionHieroglyph : SothisCard
     protected override async Task OnPlay(MegaCrit.Sts2.Core.GameActions.Multiplayer.PlayerChoiceContext choiceContext, CardPlay play)
     {
         DistortionHieroglyph card = this;
-        await PowerCmd.Apply<Distortion>(card.Owner.Creature, card.DynamicVars["Distortion"].BaseValue, card.Owner.Creature, (CardModel) card);
+        await PowerCmd.Apply<Distortion>(choiceContext, card.Owner.Creature, card.DynamicVars["Distortion"].BaseValue, card.Owner.Creature, (CardModel) card);
     }
 
     protected override void OnUpgrade() => this.EnergyCost.UpgradeBy(-1);

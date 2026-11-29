@@ -37,11 +37,11 @@ public class GhastlyFire : SothisCard
         {
             if (play.Target.Side == CombatSide.Enemy)
             {
-                await PowerCmd.Apply<ReliefEnemy>(play.Target, card.DynamicVars._vars["Relief"].BaseValue, card.Owner.Creature, (CardModel) card);
+                await PowerCmd.Apply<ReliefEnemy>(choiceContext, play.Target, card.DynamicVars._vars["Relief"].BaseValue, card.Owner.Creature, (CardModel) card);
             }
             else
             {
-                await PowerCmd.Apply<ReliefAlly>(play.Target, card.DynamicVars._vars["Relief"].BaseValue, card.Owner.Creature, (CardModel) card);
+                await PowerCmd.Apply<ReliefAlly>(choiceContext, play.Target, card.DynamicVars._vars["Relief"].BaseValue, card.Owner.Creature, (CardModel) card);
             }
             soulHeat.DecreaseSoulHeat(card.DynamicVars._vars["SoulHeatLoss"].IntValue);
         }
@@ -49,11 +49,11 @@ public class GhastlyFire : SothisCard
         {
             if (play.Target.Side == CombatSide.Enemy)
             {
-                await PowerCmd.Apply<AfflictionEnemy>(play.Target, card.DynamicVars._vars["Affliction"].BaseValue, card.Owner.Creature, (CardModel) card);
+                await PowerCmd.Apply<AfflictionEnemy>(choiceContext, play.Target, card.DynamicVars._vars["Affliction"].BaseValue, card.Owner.Creature, (CardModel) card);
             }
             else
             {
-                await PowerCmd.Apply<AfflictionAlly>(play.Target, card.DynamicVars._vars["Affliction"].BaseValue, card.Owner.Creature, (CardModel) card);
+                await PowerCmd.Apply<AfflictionAlly>(choiceContext, play.Target, card.DynamicVars._vars["Affliction"].BaseValue, card.Owner.Creature, (CardModel) card);
             }
             soulHeat.IncreaseSoulHeat(card.DynamicVars._vars["SoulHeatGain"].IntValue);
         }

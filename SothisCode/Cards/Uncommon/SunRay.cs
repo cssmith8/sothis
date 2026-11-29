@@ -29,7 +29,7 @@ public class SunRay : SothisCard
         if (heat >= 10)
         {
             ArgumentNullException.ThrowIfNull(play.Target);
-            await DamageCmd.Attack(card.DynamicVars.Damage.BaseValue).FromCard((CardModel) card).Targeting(play.Target).WithHitFx("vfx/vfx_attack_slash").Execute(choiceContext);
+            await DamageCmd.Attack(card.DynamicVars.Damage.BaseValue).FromCard((CardModel) card, play).Targeting(play.Target).WithHitFx("vfx/vfx_attack_slash").Execute(choiceContext);
             soulHeat.SetSoulHeat(0);
         }
         else

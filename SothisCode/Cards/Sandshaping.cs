@@ -27,7 +27,7 @@ public class Sandshaping : SothisCard
         if (GetSoulHeat().Amount % 2 == 0)
         {
             ArgumentNullException.ThrowIfNull(card.CombatState);
-            await DamageCmd.Attack(card.DynamicVars.Damage.BaseValue).FromCard((CardModel) card).TargetingRandomOpponents(card.CombatState).WithHitFx("vfx/vfx_attack_slash").Execute(choiceContext);
+            await DamageCmd.Attack(card.DynamicVars.Damage.BaseValue).FromCard((CardModel) card, play).TargetingRandomOpponents(card.CombatState).WithHitFx("vfx/vfx_attack_slash").Execute(choiceContext);
         }
         else
         {

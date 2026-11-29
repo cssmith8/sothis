@@ -17,6 +17,6 @@ public class BehenianHourglassPower : SothisPower
 
     public override async Task AfterPlayerTurnStartEarly(PlayerChoiceContext choiceContext, Player player)
     {
-        await PowerCmd.Apply<HourglassMastery>(this.Owner, this.Amount, null, null);
+        await PowerCmd.Apply<HourglassMastery>(choiceContext, this.Owner, this.Amount, null, null);
     }
 }
