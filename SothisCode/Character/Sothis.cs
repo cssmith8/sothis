@@ -21,6 +21,11 @@ public class Sothis : PlaceholderCharacterModel
     public static readonly Color Color = new("ffffff");
 
     public override Color NameColor => Color;
+
+    // Vanilla characters override this with an opaque color. The base CharacterModel default is
+    // almost transparent (#0000000D), which makes the energy number's outline invisible.
+    public override Color EnergyLabelOutlineColor => Colors.Black;
+
     public override CharacterGender Gender => CharacterGender.Masculine;
     public override int StartingHp => 67;
 
