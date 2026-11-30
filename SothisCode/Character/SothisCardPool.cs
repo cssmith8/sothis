@@ -42,6 +42,7 @@ public class SothisCardPool : CustomCardPoolModel
             (CardModel)ModelDb.Card<Corruption>(),
             (CardModel)ModelDb.Card<GlassDaggers>(),
             (CardModel)ModelDb.Card<MinorRelief>(),
+            (CardModel)ModelDb.Card<ScorchingSands>(),
             (CardModel)ModelDb.Card<Purification>(),
             (CardModel)ModelDb.Card<Sandshaping>(),
             
