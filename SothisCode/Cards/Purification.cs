@@ -17,7 +17,8 @@ public class Purification : SothisCard
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         (IEnumerable<DynamicVar>)
         [
-            (DynamicVar) new PurifyVar(6M)
+            (DynamicVar) new PurifyVar(6M),
+            (DynamicVar) new BlockVar(6M, ValueProp.Move)
         ];
     
     protected override async Task OnPlay(MegaCrit.Sts2.Core.GameActions.Multiplayer.PlayerChoiceContext choiceContext, CardPlay play)
@@ -30,9 +31,13 @@ public class Purification : SothisCard
         }
         else
         {
-            await CreatureCmd.GainBlock(card.Owner.Creature, card.DynamicVars._vars["Purify"].BaseValue, new ValueProp(), play);
+            await CreatureCmd.GainBlock(play.Target, this.DynamicVars.Block, play);
         }
     }
     
-    protected override void OnUpgrade() => this.DynamicVars._vars["Purify"].UpgradeValueBy(3M);
+    protected override void OnUpgrade()
+    {
+        this.DynamicVars._vars["Purify"].UpgradeValueBy(3M);
+        this.DynamicVars._vars["Block"].UpgradeValueBy(3M);
+    }
 }
