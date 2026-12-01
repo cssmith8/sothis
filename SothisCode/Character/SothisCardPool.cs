@@ -46,9 +46,11 @@ public class SothisCardPool : CustomCardPoolModel
             (CardModel)ModelDb.Card<Purification>(),
             (CardModel)ModelDb.Card<Sandshaping>(),
             
+            (CardModel)ModelDb.Card<AstralCalling>(),
             (CardModel)ModelDb.Card<BehenianHowl>(),
             (CardModel)ModelDb.Card<Concentration>(),
             (CardModel)ModelDb.Card<DistortionHieroglyph>(),
+            (CardModel)ModelDb.Card<VoidSeek>(),
             
             (CardModel)ModelDb.Card<Conflagration>(),
             (CardModel)ModelDb.Card<GhastlyFire>(),

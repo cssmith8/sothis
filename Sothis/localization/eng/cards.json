@@ -30,5 +30,9 @@
   "SOTHIS-BEHENIAN_HOURGLASS.description": "Gain {HourglassMastery:diff()} [gold]Hourglass Mastery[/gold] at the start of every turn.",
   "SOTHIS-BEHENIAN_HOURGLASS.title": "Behenian Hourglass",
   "SOTHIS-BEHENIAN_HOWL.description": "Gain {Stacks:diff()} [gold]Sands of Time[/gold] for every [gold]Soul Heat[/gold].",
-  "SOTHIS-BEHENIAN_HOWL.title": "Behenian Howl"
+  "SOTHIS-BEHENIAN_HOWL.title": "Behenian Howl",
+  "SOTHIS-ASTRAL_CALLING.description": "Gain {Block:diff()} [gold]Block[/gold]. Select {Cards:diff()} {Cards:plural:card|cards} from your draw pile and put them into your hand.",
+  "SOTHIS-ASTRAL_CALLING.title": "Astral Calling",
+  "SOTHIS-VOID_SEEK.description": "Deal {Damage:diff()} damage. Select {Cards:diff()} {Cards:plural:card|cards} from your discard pile and put them into your hand.",
+  "SOTHIS-VOID_SEEK.title": "Void Seek"
 }
