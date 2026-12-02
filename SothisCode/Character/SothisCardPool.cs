@@ -50,6 +50,7 @@ public class SothisCardPool : CustomCardPoolModel
             (CardModel)ModelDb.Card<BehenianHowl>(),
             (CardModel)ModelDb.Card<Concentration>(),
             (CardModel)ModelDb.Card<DistortionHieroglyph>(),
+            (CardModel)ModelDb.Card<Refresh>(),
             (CardModel)ModelDb.Card<VoidSeek>(),
             
             (CardModel)ModelDb.Card<Conflagration>(),
@@ -58,7 +59,8 @@ public class SothisCardPool : CustomCardPoolModel
             (CardModel)ModelDb.Card<SolarLullaby>(),
             (CardModel)ModelDb.Card<SunRay>(),
             
-            (CardModel)ModelDb.Card<FlammableChakram>()
+            (CardModel)ModelDb.Card<FlammableChakram>(),
+            (CardModel)ModelDb.Card<RefreshingMantra>()
         ];
     }
 

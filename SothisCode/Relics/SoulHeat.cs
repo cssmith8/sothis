@@ -52,7 +52,7 @@ public class SoulHeat : SothisRelic
         return IncreaseSoulHeat(0 - amountToDecrease);
     }
 
-    private void ResetSoulHeat()
+    public void ResetSoulHeat()
     {
         int amountToReset = 0;
         foreach (PowerModel power in this.Owner.Creature.Powers)

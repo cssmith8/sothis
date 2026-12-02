@@ -38,6 +38,16 @@ public abstract class SothisCard(int cost, CardType type, CardRarity rarity, Tar
         return heat;
     }
     
+    protected bool PlayerHasDistortion()
+    {
+        foreach (PowerModel power in this.Owner.Creature.Powers)
+        {
+            if (power is not Distortion distortion) continue;
+            return true;
+        }
+        return false;
+    }
+    
     public virtual bool isChantingCard => false;
     
     //Image size:

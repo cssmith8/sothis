@@ -31,8 +31,12 @@
   "SOTHIS-BEHENIAN_HOURGLASS.title": "Behenian Hourglass",
   "SOTHIS-BEHENIAN_HOWL.description": "Gain {Stacks:diff()} [gold]Sands of Time[/gold] for every [gold]Soul Heat[/gold].",
   "SOTHIS-BEHENIAN_HOWL.title": "Behenian Howl",
-  "SOTHIS-ASTRAL_CALLING.description": "Gain {Block:diff()} [gold]Block[/gold]. Select {Cards:diff()} {Cards:plural:card|cards} from your draw pile and put them into your hand.",
+  "SOTHIS-ASTRAL_CALLING.description": "Gain {Block:diff()} [gold]Block[/gold]. Select {Cards:diff()} {Cards:plural:card|cards} from your [gold]Draw Pile[/gold] and put them into your [gold]Hand[/gold].",
   "SOTHIS-ASTRAL_CALLING.title": "Astral Calling",
-  "SOTHIS-VOID_SEEK.description": "Deal {Damage:diff()} damage. Select {Cards:diff()} {Cards:plural:card|cards} from your discard pile and put them into your hand.",
-  "SOTHIS-VOID_SEEK.title": "Void Seek"
+  "SOTHIS-VOID_SEEK.description": "Deal {Damage:diff()} damage. Select {Cards:diff()} {Cards:plural:card|cards} from your [gold]Discard Pile[/gold] and put them into your [gold]Hand[/gold].",
+  "SOTHIS-VOID_SEEK.title": "Void Seek",
+  "SOTHIS-REFRESH.description": "Select {Cards:diff()} {Cards:plural:card|cards} from your [gold]Exhaust Pile[/gold] to move into your [gold]Hand[/gold].",
+  "SOTHIS-REFRESH.title": "Refresh",
+  "SOTHIS-REFRESHING_MANTRA.description": "{SoulHeat:diff()}+ [gold]Soul Heat[/gold]: Move ALL cards from your [gold]Exhaust Pile[/gold] to your [gold]Discard Pile[/gold]. Reset [gold]Soul Heat[/gold] to 0.",
+  "SOTHIS-REFRESHING_MANTRA.title": "Refreshing Mantra"
 }
