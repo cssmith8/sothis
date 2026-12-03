@@ -47,6 +47,7 @@ public class SothisCardPool : CustomCardPoolModel
             (CardModel)ModelDb.Card<Sandshaping>(),
             
             (CardModel)ModelDb.Card<AstralCalling>(),
+            (CardModel)ModelDb.Card<AuspiciousChanting>(),
             (CardModel)ModelDb.Card<BehenianHowl>(),
             (CardModel)ModelDb.Card<Chanting>(),
             (CardModel)ModelDb.Card<Concentration>(),
@@ -66,6 +67,7 @@ public class SothisCardPool : CustomCardPoolModel
             (CardModel)ModelDb.Card<WickedChanting>(),
             
             (CardModel)ModelDb.Card<AreaChanting>(),
+            (CardModel)ModelDb.Card<ChainedChanting>(),
             (CardModel)ModelDb.Card<FlammableChakram>(),
             (CardModel)ModelDb.Card<ForgeChanting>(),
             (CardModel)ModelDb.Card<RefreshingMantra>()
