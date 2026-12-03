@@ -8,7 +8,7 @@ namespace Sothis.SothisCode.Cards.Uncommon;
 
 public class WickedChanting : SothisCard
 {
-    public WickedChanting() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.AnyEnemy)
+    public WickedChanting() : base(1, CardType.Skill, CardRarity.Uncommon, Sothis.SothisCode.CustomTargetType.Anyone)
     {
     }
 
