@@ -1,5 +1,6 @@
 {
   "SOTHIS-ASTRAL_CALLING_SELECT": "Select cards to draw into your hand.",
   "SOTHIS-VOID_SEEK_SELECT": "Select cards to return to your hand.",
-  "SOTHIS-REFRESH_SELECT": "Select cards to move into your hand."
+  "SOTHIS-REFRESH_SELECT": "Select cards to move into your hand.",
+  "SOTHIS-FORGE_CHANTING_SELECT": "Select cards to transform into Enemy Chanting."
 }

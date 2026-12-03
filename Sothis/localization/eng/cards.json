@@ -46,5 +46,9 @@
   "SOTHIS-AREA_CHANTING.description": "Deal {Damage:diff()} damage to ALL enemies.",
   "SOTHIS-AREA_CHANTING.title": "Area Chanting",
   "SOTHIS-BLAZING_CHANTING.description": "Deal {Damage:diff()} damage. Apply {Affliction:diff()} [gold]Affliction[/gold] to the enemy.",
-  "SOTHIS-BLAZING_CHANTING.title": "Blazing Chanting"
+  "SOTHIS-BLAZING_CHANTING.title": "Blazing Chanting",
+  "SOTHIS-CHANTING.description": "Gain {Block:diff()} [gold]Block[/gold].",
+  "SOTHIS-CHANTING.title": "Chanting",
+  "SOTHIS-FORGE_CHANTING.description": "Transform 1 card in your hand into [gold]Enemy Chanting[/gold].",
+  "SOTHIS-FORGE_CHANTING.title": "Forge Chanting"
 }
