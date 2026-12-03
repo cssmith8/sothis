@@ -54,6 +54,7 @@ public class SothisCardPool : CustomCardPoolModel
             (CardModel)ModelDb.Card<Refresh>(),
             (CardModel)ModelDb.Card<VoidSeek>(),
             
+            (CardModel)ModelDb.Card<BlazingChanting>(),
             (CardModel)ModelDb.Card<Conflagration>(),
             (CardModel)ModelDb.Card<GhastlyFire>(),
             (CardModel)ModelDb.Card<PurgingEruption>(),
@@ -61,6 +62,7 @@ public class SothisCardPool : CustomCardPoolModel
             (CardModel)ModelDb.Card<SunnyFlares>(),
             (CardModel)ModelDb.Card<SunRay>(),
             
+            (CardModel)ModelDb.Card<AreaChanting>(),
             (CardModel)ModelDb.Card<FlammableChakram>(),
             (CardModel)ModelDb.Card<RefreshingMantra>()
         ];
