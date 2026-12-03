@@ -14,7 +14,40 @@ public class Chanting : SothisPower
 {
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
-    
+
+    public override decimal ModifyDamageAdditive(
+        Creature? target,
+        decimal amount,
+        ValueProp props,
+        Creature? dealer,
+        CardModel? cardSource,
+        CardPlay? cardPlay)
+    {
+        if (dealer != Owner)
+            return 0M;
+        if (!props.IsPoweredAttack())
+            return 0M;
+        if (cardSource is not SothisCard { isChantingCard: true })
+            return 0M;
+        return Amount;
+    }
+
+    public override decimal ModifyBlockAdditive(
+        Creature target,
+        decimal block,
+        ValueProp props,
+        CardModel? cardSource,
+        CardPlay? cardPlay)
+    {
+        if (cardSource is not SothisCard { isChantingCard: true })
+            return 0M;
+        if (cardSource.Owner.Creature != Owner)
+            return 0M;
+        if (!props.IsPoweredCardOrMonsterMoveBlock())
+            return 0M;
+        return Amount;
+    }
+
     public override Task AfterDamageGiven(
         PlayerChoiceContext choiceContext,
         Creature? dealer,
