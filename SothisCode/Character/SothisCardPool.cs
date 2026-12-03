@@ -50,6 +50,7 @@ public class SothisCardPool : CustomCardPoolModel
             (CardModel)ModelDb.Card<BehenianHowl>(),
             (CardModel)ModelDb.Card<Concentration>(),
             (CardModel)ModelDb.Card<DistortionHieroglyph>(),
+            (CardModel)ModelDb.Card<EnemyChanting>(),
             (CardModel)ModelDb.Card<Refresh>(),
             (CardModel)ModelDb.Card<VoidSeek>(),
             

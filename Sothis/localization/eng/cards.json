@@ -40,5 +40,7 @@
   "SOTHIS-REFRESHING_MANTRA.description": "{SoulHeat:diff()}+ [gold]Soul Heat[/gold]: Move ALL cards from your [gold]Exhaust Pile[/gold] to your [gold]Discard Pile[/gold]. Reset [gold]Soul Heat[/gold] to 0.",
   "SOTHIS-REFRESHING_MANTRA.title": "Refreshing Mantra",
   "SOTHIS-SUNNY_FLARES.description": "Apply {Relief:diff()} [gold]Relief[/gold] to a random enemy {Repeat:diff()} times.",
-  "SOTHIS-SUNNY_FLARES.title": "Sunny Flares"
+  "SOTHIS-SUNNY_FLARES.title": "Sunny Flares",
+  "SOTHIS-ENEMY_CHANTING.description": "Deal {Damage:diff()} damage.",
+  "SOTHIS-ENEMY_CHANTING.title": "Enemy Chanting"
 }
