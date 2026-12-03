@@ -54,5 +54,9 @@
   "SOTHIS-REWIND_CHANTING.description": "Deal {Damage:diff()} damage. Return this card to your hand.",
   "SOTHIS-REWIND_CHANTING.title": "Rewind Chanting",
   "SOTHIS-WICKED_CHANTING.description": "Gain [gold]Chanting[/gold] equal to the enemy's current [gold]Affliction[/gold].",
-  "SOTHIS-WICKED_CHANTING.title": "Wicked Chanting"
+  "SOTHIS-WICKED_CHANTING.title": "Wicked Chanting",
+  "SOTHIS-CHAINED_CHANTING.description": "Deal {Damage:diff()} damage. Hits 1 time for each [gold]Soul Heat[/gold].",
+  "SOTHIS-CHAINED_CHANTING.title": "Chained Chanting",
+  "SOTHIS-AUSPICIOUS_CHANTING.description": "Gain {Block:diff()} [gold]Block[/gold]. Draw {Cards:diff()} cards.",
+  "SOTHIS-AUSPICIOUS_CHANTING.title": "Auspicious Chanting"
 }
