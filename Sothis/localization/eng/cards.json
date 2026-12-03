@@ -42,5 +42,9 @@
   "SOTHIS-SUNNY_FLARES.description": "Apply {Relief:diff()} [gold]Relief[/gold] to a random enemy {Repeat:diff()} times.",
   "SOTHIS-SUNNY_FLARES.title": "Sunny Flares",
   "SOTHIS-ENEMY_CHANTING.description": "Deal {Damage:diff()} damage.",
-  "SOTHIS-ENEMY_CHANTING.title": "Enemy Chanting"
+  "SOTHIS-ENEMY_CHANTING.title": "Enemy Chanting",
+  "SOTHIS-AREA_CHANTING.description": "Deal {Damage:diff()} damage to ALL enemies.",
+  "SOTHIS-AREA_CHANTING.title": "Area Chanting",
+  "SOTHIS-BLAZING_CHANTING.description": "Deal {Damage:diff()} damage. Apply {Affliction:diff()} [gold]Affliction[/gold] to the enemy.",
+  "SOTHIS-BLAZING_CHANTING.title": "Blazing Chanting"
 }
