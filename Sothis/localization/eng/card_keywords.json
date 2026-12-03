@@ -1,4 +1,4 @@
 {
   "SOTHIS-CHANTING.title": "Chanting",
-  "SOTHIS-CHANTING.description": "Increases the damage and [gold]Block[/gold] of [gold]Chanting[/gold] cards. Lose all [gold]Chanting[/gold] if damage is dealt from a card without [gold]Chanting[/gold]."
+  "SOTHIS-CHANTING.description": "Increases the damage and [gold]Block[/gold] of [gold]Chanting[/gold] cards. Gain 1 [gold]Chanting[/gold] whenever you play a [gold]Chanting[/gold] card. Lose all [gold]Chanting[/gold] if damage is dealt from a card without [gold]Chanting[/gold]."
 }

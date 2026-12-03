@@ -49,7 +49,17 @@ public abstract class SothisCard(int cost, CardType type, CardRarity rarity, Tar
     }
     
     public virtual bool isChantingCard => false;
-    
+
+    public override async Task AfterCardPlayed(
+        MegaCrit.Sts2.Core.GameActions.Multiplayer.PlayerChoiceContext choiceContext,
+        CardPlay cardPlay)
+    {
+        if (!isChantingCard) return;
+        if (cardPlay.Card != this) return;
+        if (Owner?.Creature == null) return;
+        await PowerCmd.Apply<Chanting>(choiceContext, Owner.Creature, 1, Owner.Creature, (CardModel) this);
+    }
+
     //Image size:
     //Normal art: 1000x760
     //Full art: 606x852
