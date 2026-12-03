@@ -59,9 +59,11 @@ public class SothisCardPool : CustomCardPoolModel
             (CardModel)ModelDb.Card<Conflagration>(),
             (CardModel)ModelDb.Card<GhastlyFire>(),
             (CardModel)ModelDb.Card<PurgingEruption>(),
+            (CardModel)ModelDb.Card<RewindChanting>(),
             (CardModel)ModelDb.Card<SolarLullaby>(),
             (CardModel)ModelDb.Card<SunnyFlares>(),
             (CardModel)ModelDb.Card<SunRay>(),
+            (CardModel)ModelDb.Card<WickedChanting>(),
             
             (CardModel)ModelDb.Card<AreaChanting>(),
             (CardModel)ModelDb.Card<FlammableChakram>(),
