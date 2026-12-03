@@ -1,0 +1,30 @@
+using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Models;
+using Sothis.SothisCode.Powers;
+
+namespace Sothis.SothisCode.Cards.Uncommon;
+
+public class WickedChanting : SothisCard
+{
+    public WickedChanting() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.AnyEnemy)
+    {
+    }
+
+    public override IEnumerable<CardKeyword> CanonicalKeywords =>
+        [CardKeyword.Retain];
+
+    protected override async Task OnPlay(MegaCrit.Sts2.Core.GameActions.Multiplayer.PlayerChoiceContext choiceContext, CardPlay play)
+    {
+        WickedChanting card = this;
+        ArgumentNullException.ThrowIfNull(play.Target, "cardPlay.Target");
+        int affliction = play.Target.GetPower<AfflictionEnemy>()?.Amount ?? 0;
+        if (affliction > 0)
+        {
+            await PowerCmd.Apply<Chanting>(choiceContext, card.Owner.Creature, affliction, card.Owner.Creature, (CardModel) card);
+        }
+    }
+
+    protected override void OnUpgrade() => this.EnergyCost.UpgradeBy(-1);
+}

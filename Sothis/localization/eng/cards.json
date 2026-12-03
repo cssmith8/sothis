@@ -50,5 +50,9 @@
   "SOTHIS-CHANTING.description": "Gain {Block:diff()} [gold]Block[/gold].",
   "SOTHIS-CHANTING.title": "Chanting",
   "SOTHIS-FORGE_CHANTING.description": "Transform 1 card in your hand into [gold]Enemy Chanting[/gold].",
-  "SOTHIS-FORGE_CHANTING.title": "Forge Chanting"
+  "SOTHIS-FORGE_CHANTING.title": "Forge Chanting",
+  "SOTHIS-REWIND_CHANTING.description": "Deal {Damage:diff()} damage. Return this card to your hand.",
+  "SOTHIS-REWIND_CHANTING.title": "Rewind Chanting",
+  "SOTHIS-WICKED_CHANTING.description": "Gain [gold]Chanting[/gold] equal to the enemy's current [gold]Affliction[/gold].",
+  "SOTHIS-WICKED_CHANTING.title": "Wicked Chanting"
 }
