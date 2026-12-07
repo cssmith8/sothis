@@ -21,6 +21,7 @@ public class SoulIntensifier : SothisCard
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         (IEnumerable<DynamicVar>)
         [
+            (DynamicVar) new ReliefVar(2M),
             (DynamicVar) new SoulHeatVar(7M)
         ];
 

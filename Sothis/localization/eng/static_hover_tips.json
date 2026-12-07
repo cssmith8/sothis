@@ -18,5 +18,7 @@
   "SOTHIS-BEHENIAN_HOURGLASS.description": "Gain [gold]Hourglass Mastery[/gold] at the start of every turn.",
   "SOTHIS-BEHENIAN_HOURGLASS.title": "Behenian Hourglass",
   "SOTHIS-BLOODY_SOLSTICE.description": "Deal double damage and apply double [gold]Relief[/gold]. Decrease [gold]Bloody Solstice[/gold] by [blue]1[/blue] every turn. When [gold]Bloody Solstice[/gold] drops to zero, [red]die[/red] if [gold]Soul Heat[/gold] is not exactly [blue]7[/blue].",
-  "SOTHIS-BLOODY_SOLSTICE.title": "Bloody Solstice"
+  "SOTHIS-BLOODY_SOLSTICE.title": "Bloody Solstice",
+  "SOTHIS-CHANTING.title": "Chanting",
+  "SOTHIS-CHANTING.description": "Increases the damage and [gold]Block[/gold] of [gold]Chanting[/gold] cards. Gain 1 [gold]Chanting[/gold] whenever you play a [gold]Chanting[/gold] card. Lose all [gold]Chanting[/gold] if damage is dealt from a card without [gold]Chanting[/gold]."
 }

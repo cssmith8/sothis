@@ -2,6 +2,7 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
+using Sothis.SothisCode.Cards.Vars;
 using Sothis.SothisCode.Powers;
 
 namespace Sothis.SothisCode.Cards.Rare;
@@ -15,7 +16,8 @@ public class QuicksandDance : SothisCard
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         (IEnumerable<DynamicVar>)
         [
-            (DynamicVar) new DynamicVar("ChantingGain", 3M)
+            (DynamicVar) new SandsOfTimeVar(0M),
+            (DynamicVar) new ChantingVar(3M)
         ];
 
     protected override async Task OnPlay(MegaCrit.Sts2.Core.GameActions.Multiplayer.PlayerChoiceContext choiceContext, CardPlay play)
@@ -33,8 +35,8 @@ public class QuicksandDance : SothisCard
             }
         }
 
-        await PowerCmd.Apply<Chanting>(choiceContext, card.Owner.Creature, card.DynamicVars["ChantingGain"].BaseValue, card.Owner.Creature, (CardModel) card);
+        await PowerCmd.Apply<Chanting>(choiceContext, card.Owner.Creature, card.DynamicVars["Chanting"].BaseValue, card.Owner.Creature, (CardModel) card);
     }
 
-    protected override void OnUpgrade() => this.DynamicVars["ChantingGain"].UpgradeValueBy(2M);
+    protected override void OnUpgrade() => this.DynamicVars["Chanting"].UpgradeValueBy(2M);
 }

@@ -4,6 +4,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
+using Sothis.SothisCode.Cards.Vars;
 
 namespace Sothis.SothisCode.Cards.Common;
 
@@ -18,7 +19,8 @@ public class EclipseBlast : SothisCard
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         (IEnumerable<DynamicVar>)
         [
-            (DynamicVar) new DamageVar(7M, ValueProp.Move)
+            (DynamicVar) new DamageVar(8M, ValueProp.Move),
+            (DynamicVar) new SoulHeatVar(0M)
         ];
 
     protected override async Task OnPlay(MegaCrit.Sts2.Core.GameActions.Multiplayer.PlayerChoiceContext choiceContext, CardPlay play)

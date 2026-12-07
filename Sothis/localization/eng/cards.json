@@ -65,7 +65,7 @@
   "SOTHIS-RELIEF.title": "Relief",
   "SOTHIS-ECLIPSE_BLAST.description": "Odd [gold]Soul Heat[/gold]: Deal {Damage:diff()} damage. Even [gold]Soul Heat[/gold]: Take 4 damage.\nAt the end of your turn, if this is in your [gold]Hand[/gold], take 4 damage.",
   "SOTHIS-ECLIPSE_BLAST.title": "Eclipse Blast",
-  "SOTHIS-QUICKSAND_DANCE.description": "Gain [gold]Sands of Time[/gold] equal to your current [gold]Chanting[/gold]. Increase [gold]Chanting[/gold] by {ChantingGain:diff()}.",
+  "SOTHIS-QUICKSAND_DANCE.description": "Gain [gold]Sands of Time[/gold] equal to your current [gold]Chanting[/gold]. Increase [gold]Chanting[/gold] by {Chanting:diff()}.",
   "SOTHIS-QUICKSAND_DANCE.title": "Quicksand Dance",
   "SOTHIS-SOULBURN.description": "Apply {Relief:diff()} [gold]Relief[/gold] to any target for each [gold]Soul Heat[/gold].",
   "SOTHIS-SOULBURN.title": "Soulburn",
