@@ -66,5 +66,11 @@
   "SOTHIS-ECLIPSE_BLAST.description": "Odd [gold]Soul Heat[/gold]: Deal {Damage:diff()} damage. Even [gold]Soul Heat[/gold]: Take 4 damage.\nAt the end of your turn, if this is in your [gold]Hand[/gold], take 4 damage.",
   "SOTHIS-ECLIPSE_BLAST.title": "Eclipse Blast",
   "SOTHIS-QUICKSAND_DANCE.description": "Gain [gold]Sands of Time[/gold] equal to your current [gold]Chanting[/gold]. Increase [gold]Chanting[/gold] by {ChantingGain:diff()}.",
-  "SOTHIS-QUICKSAND_DANCE.title": "Quicksand Dance"
+  "SOTHIS-QUICKSAND_DANCE.title": "Quicksand Dance",
+  "SOTHIS-SOULBURN.description": "Apply {Relief:diff()} [gold]Relief[/gold] to any target for each [gold]Soul Heat[/gold].",
+  "SOTHIS-SOULBURN.title": "Soulburn",
+  "SOTHIS-SOUL_INTENSIFIER.description": "{SoulHeat:diff()}+ [gold]Soul Heat[/gold]: Double [gold]Relief[/gold] on any target. Reset [gold]Soul Heat[/gold].",
+  "SOTHIS-SOUL_INTENSIFIER.title": "Soul Intensifier",
+  "SOTHIS-DUNE_SURFING.description": "{SoulHeat:diff()}+ [gold]Soul Heat[/gold]: Draw 3 cards, gain 2 energy, and reset [gold]Soul Heat[/gold]. Else: Add 2 [gold]Corruption[/gold] to your draw pile.\nAt the end of your turn, if this is in your [gold]Hand[/gold] and [gold]Soul Heat[/gold] is not {SoulHeat:diff()}+, play this card.",
+  "SOTHIS-DUNE_SURFING.title": "Dune Surfing"
 }
