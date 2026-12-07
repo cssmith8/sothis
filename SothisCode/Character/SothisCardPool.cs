@@ -48,10 +48,12 @@ public class SothisCardPool : CustomCardPoolModel
             (CardModel)ModelDb.Card<Chanting>(),
             (CardModel)ModelDb.Card<Concentration>(),
             (CardModel)ModelDb.Card<DistortionHieroglyph>(),
+            (CardModel)ModelDb.Card<EclipseBlast>(),
             (CardModel)ModelDb.Card<EnemyChanting>(),
             (CardModel)ModelDb.Card<GlassDaggers>(),
             (CardModel)ModelDb.Card<MinorRelief>(),
             (CardModel)ModelDb.Card<Refresh>(),
+            (CardModel)ModelDb.Card<Relief>(),
             (CardModel)ModelDb.Card<Sandshaping>(),
             (CardModel)ModelDb.Card<ScorchingSands>(),
             (CardModel)ModelDb.Card<VoidSeek>(),
@@ -71,6 +73,7 @@ public class SothisCardPool : CustomCardPoolModel
             (CardModel)ModelDb.Card<ChainedChanting>(),
             (CardModel)ModelDb.Card<FlammableChakram>(),
             (CardModel)ModelDb.Card<ForgeChanting>(),
+            (CardModel)ModelDb.Card<QuicksandDance>(),
             (CardModel)ModelDb.Card<RefreshingMantra>()
         ];
     }
