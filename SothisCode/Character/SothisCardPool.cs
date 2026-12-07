@@ -40,11 +40,7 @@ public class SothisCardPool : CustomCardPoolModel
         return
         [
             (CardModel)ModelDb.Card<Corruption>(),
-            (CardModel)ModelDb.Card<GlassDaggers>(),
-            (CardModel)ModelDb.Card<MinorRelief>(),
-            (CardModel)ModelDb.Card<ScorchingSands>(),
             (CardModel)ModelDb.Card<Purification>(),
-            (CardModel)ModelDb.Card<Sandshaping>(),
             
             (CardModel)ModelDb.Card<AstralCalling>(),
             (CardModel)ModelDb.Card<AuspiciousChanting>(),
@@ -53,7 +49,11 @@ public class SothisCardPool : CustomCardPoolModel
             (CardModel)ModelDb.Card<Concentration>(),
             (CardModel)ModelDb.Card<DistortionHieroglyph>(),
             (CardModel)ModelDb.Card<EnemyChanting>(),
+            (CardModel)ModelDb.Card<GlassDaggers>(),
+            (CardModel)ModelDb.Card<MinorRelief>(),
             (CardModel)ModelDb.Card<Refresh>(),
+            (CardModel)ModelDb.Card<Sandshaping>(),
+            (CardModel)ModelDb.Card<ScorchingSands>(),
             (CardModel)ModelDb.Card<VoidSeek>(),
             
             (CardModel)ModelDb.Card<BlazingChanting>(),

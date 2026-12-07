@@ -10,7 +10,7 @@ namespace Sothis.SothisCode.Cards;
 
 public class MinorRelief : SothisCard
 {
-    public MinorRelief() : base(1, CardType.Skill, CardRarity.Basic, Sothis.SothisCode.CustomTargetType.Anyone)
+    public MinorRelief() : base(1, CardType.Skill, CardRarity.Common, Sothis.SothisCode.CustomTargetType.Anyone)
     {
     }
 
