@@ -37,7 +37,7 @@
   "SOTHIS-VOID_SEEK.title": "Void Seek",
   "SOTHIS-REFRESH.description": "Select {Cards:diff()} {Cards:plural:card|cards} from your [gold]Exhaust Pile[/gold] to move into your [gold]Hand[/gold].",
   "SOTHIS-REFRESH.title": "Refresh",
-  "SOTHIS-REFRESHING_MANTRA.description": "{SoulHeat:diff()}+ [gold]Soul Heat[/gold]: Move ALL cards from your [gold]Exhaust Pile[/gold] to your [gold]Discard Pile[/gold]. Reset [gold]Soul Heat[/gold] to 0.",
+  "SOTHIS-REFRESHING_MANTRA.description": "{SoulHeat:diff()}+ [gold]Soul Heat[/gold]: Move ALL cards from your [gold]Exhaust Pile[/gold] to your [gold]Discard Pile[/gold]. Reset [gold]Soul Heat[/gold].",
   "SOTHIS-REFRESHING_MANTRA.title": "Refreshing Mantra",
   "SOTHIS-SUNNY_FLARES.description": "Apply {Relief:diff()} [gold]Relief[/gold] to a random enemy {Repeat:diff()} times.",
   "SOTHIS-SUNNY_FLARES.title": "Sunny Flares",
@@ -55,7 +55,7 @@
   "SOTHIS-REWIND_CHANTING.title": "Rewind Chanting",
   "SOTHIS-WICKED_CHANTING.description": "Gain [gold]Chanting[/gold] equal to any combatant's current [gold]Affliction[/gold].",
   "SOTHIS-WICKED_CHANTING.title": "Wicked Chanting",
-  "SOTHIS-CHAINED_CHANTING.description": "Deal {Damage:diff()} damage. Hits 1 time for each [gold]Soul Heat[/gold].",
+  "SOTHIS-CHAINED_CHANTING.description": "Deal {Damage:diff()} damage. Hits 1 time for each [gold]Soul Heat[/gold]. Reset [gold]Soul Heat[/gold].",
   "SOTHIS-CHAINED_CHANTING.title": "Chained Chanting",
   "SOTHIS-AUSPICIOUS_CHANTING.description": "Gain {Block:diff()} [gold]Block[/gold]. Draw {Cards:diff()} cards.",
   "SOTHIS-AUSPICIOUS_CHANTING.title": "Auspicious Chanting"
