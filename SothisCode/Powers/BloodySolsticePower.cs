@@ -32,8 +32,7 @@ public class BloodySolsticePower : SothisPower
             return 1M;
         if (cardSource == null)
             return 1M;
-
-        // Purification is a Skill that can deal damage; double that damage too.
+        
         if (cardSource is Sothis.SothisCode.Cards.Purification)
             return 2M;
 

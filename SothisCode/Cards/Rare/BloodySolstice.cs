@@ -20,7 +20,8 @@ public class BloodySolstice : SothisCard
         (IEnumerable<DynamicVar>)
         [
             (DynamicVar) new BloodySolsticeVar(2M),
-            (DynamicVar) new SoulHeatVar(0M)
+            (DynamicVar) new SoulHeatVar(0M),
+            (DynamicVar) new ReliefVar(0M)
         ];
 
     protected override async Task OnPlay(MegaCrit.Sts2.Core.GameActions.Multiplayer.PlayerChoiceContext choiceContext, CardPlay play)

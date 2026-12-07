@@ -50,7 +50,7 @@
   "SOTHIS-INNER_WARMTH_POWER.description": "[gold]Soul Heat[/gold] will not reset at the start of next turn. Decrease [gold]Inner Warmth[/gold] by 1.",
   "SOTHIS-INNER_WARMTH_POWER.smartDescription": "[gold]Soul Heat[/gold] will not reset at the start of {Amount:plural:next turn|the next [blue]{Amount}[/blue] turns}.",
   "SOTHIS-INNER_WARMTH_POWER.title": "Inner Warmth",
-  "SOTHIS-BLOODY_SOLSTICE_POWER.description": "Deal double damage. Decrease [gold]Bloody Solstice[/gold] by [blue]1[/blue] every turn. When [gold]Bloody Solstice[/gold] drops to zero, [red]die[/red] if [gold]Soul Heat[/gold] is not exactly [blue]7[/blue].",
-  "SOTHIS-BLOODY_SOLSTICE_POWER.smartDescription": "Deal double damage. Decrease [gold]Bloody Solstice[/gold] by [blue]1[/blue] every turn. When [gold]Bloody Solstice[/gold] drops to zero, [red]die[/red] if [gold]Soul Heat[/gold] is not exactly [blue]7[/blue].",
+  "SOTHIS-BLOODY_SOLSTICE_POWER.description": "Deal double damage and apply double [gold]Relief[/gold]. Decrease [gold]Bloody Solstice[/gold] by [blue]1[/blue] every turn. When [gold]Bloody Solstice[/gold] drops to zero, [red]die[/red] if [gold]Soul Heat[/gold] is not exactly [blue]7[/blue].",
+  "SOTHIS-BLOODY_SOLSTICE_POWER.smartDescription": "Deal double damage and apply double [gold]Relief[/gold]. Decrease [gold]Bloody Solstice[/gold] by [blue]1[/blue] every turn. When [gold]Bloody Solstice[/gold] drops to zero, [red]die[/red] if [gold]Soul Heat[/gold] is not exactly [blue]7[/blue].",
   "SOTHIS-BLOODY_SOLSTICE_POWER.title": "Bloody Solstice"
 }

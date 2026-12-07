@@ -49,7 +49,7 @@
   "SOTHIS-BLAZING_CHANTING.title": "Blazing Chanting",
   "SOTHIS-CHANTING.description": "Gain {Block:diff()} [gold]Block[/gold].",
   "SOTHIS-CHANTING.title": "Chanting",
-  "SOTHIS-FORGE_CHANTING.description": "[Gold]Transform[/Gold] 1 card in your [gold]Hand[/gold] into [gold]Enemy Chanting[/gold].",
+  "SOTHIS-FORGE_CHANTING.description": "[gold]Transform[/gold] 1 card in your [gold]Hand[/gold] into [gold]Enemy Chanting[/gold].",
   "SOTHIS-FORGE_CHANTING.title": "Forge Chanting",
   "SOTHIS-REWIND_CHANTING.description": "Deal {Damage:diff()} damage. Return this card to your [gold]Hand[/gold].",
   "SOTHIS-REWIND_CHANTING.title": "Rewind Chanting",
