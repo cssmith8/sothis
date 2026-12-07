@@ -58,5 +58,7 @@
   "SOTHIS-CHAINED_CHANTING.description": "Deal {Damage:diff()} damage. Hits 1 time for each [gold]Soul Heat[/gold]. Reset [gold]Soul Heat[/gold].",
   "SOTHIS-CHAINED_CHANTING.title": "Chained Chanting",
   "SOTHIS-AUSPICIOUS_CHANTING.description": "Gain {Block:diff()} [gold]Block[/gold]. Draw {Cards:diff()} cards.",
-  "SOTHIS-AUSPICIOUS_CHANTING.title": "Auspicious Chanting"
+  "SOTHIS-AUSPICIOUS_CHANTING.title": "Auspicious Chanting",
+  "SOTHIS-BLOODY_SOLSTICE.description": "Gain {BloodySolstice:diff()} [gold]Bloody Solstice[/gold].",
+  "SOTHIS-BLOODY_SOLSTICE.title": "Bloody Solstice"
 }
