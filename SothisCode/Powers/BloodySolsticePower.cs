@@ -14,7 +14,7 @@ namespace Sothis.SothisCode.Powers;
 
 public class BloodySolsticePower : SothisPower
 {
-    public override PowerType Type => PowerType.Buff;
+    public override PowerType Type => PowerType.Debuff;
     public override PowerStackType StackType => PowerStackType.Counter;
     
     public override string CustomPackedIconPath => "bloody_solstice.png".PowerImagePath();
