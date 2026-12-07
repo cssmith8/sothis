@@ -30,11 +30,30 @@ public class BloodySolsticePower : SothisPower
     {
         if (dealer != Owner && !Owner.Pets.Contains(dealer))
             return 1M;
-        if (!props.IsPoweredAttack())
-            return 1M;
         if (cardSource == null)
             return 1M;
+
+        // Purification is a Skill that can deal damage; double that damage too.
+        if (cardSource is Sothis.SothisCode.Cards.Purification)
+            return 2M;
+
+        if (!props.IsPoweredAttack())
+            return 1M;
         return 2M;
+    }
+
+    public override decimal ModifyPowerAmountGivenMultiplicative(
+        PowerModel power,
+        Creature giver,
+        decimal amount,
+        Creature? target,
+        CardModel? cardSource)
+    {
+        if (giver != Owner)
+            return 1M;
+        if (power is Relief or ReliefAlly or ReliefEnemy)
+            return 2M;
+        return 1M;
     }
 
     public override async Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
