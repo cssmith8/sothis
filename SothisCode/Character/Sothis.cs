@@ -22,6 +22,10 @@ public class Sothis : PlaceholderCharacterModel
 
     public override Color NameColor => Color;
 
+    internal const string BigEnergyIconPath = MainFile.ResPath + "/images/charui/big_energy.png";
+    internal const string TextEnergyIconPath = MainFile.ResPath + "/images/charui/text_energy.png";
+    public override string CustomEnergyCounterPath => MainFile.ResPath + "/scenes/energy_counter.tscn";
+
     // Vanilla characters override this with an opaque color. The base CharacterModel default is
     // almost transparent (#0000000D), which makes the energy number's outline invisible.
     public override Color EnergyLabelOutlineColor => Colors.Black;

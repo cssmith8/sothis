@@ -1,5 +1,4 @@
 ﻿using BaseLib.Abstracts;
-using Sothis.SothisCode.Extensions;
 using Godot;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Cards;
@@ -16,8 +15,8 @@ public class SothisCardPool : CustomCardPoolModel
 {
     public override string Title => Sothis.CharacterId; //This is not a display name.
 
-    public override string BigEnergyIconPath => "charui/big_energy.png".ImagePath();
-    public override string TextEnergyIconPath => "charui/text_energy.png".ImagePath();
+    public override string BigEnergyIconPath => Sothis.BigEnergyIconPath;
+    public override string TextEnergyIconPath => Sothis.TextEnergyIconPath;
 
 
     /* These HSV values will determine the color of your card back.
