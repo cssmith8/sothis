@@ -17,6 +17,7 @@ public class SothisCardPool : CustomCardPoolModel
 
     public override string BigEnergyIconPath => Sothis.BigEnergyIconPath;
     public override string TextEnergyIconPath => Sothis.TextEnergyIconPath;
+    public override Color EnergyOutlineColor => Sothis.EnergyOutlineColor;
 
 
     /* These HSV values will determine the color of your card back.
