@@ -82,6 +82,7 @@ public class SothisCardPool : CustomCardPoolModel
             (CardModel)ModelDb.Card<WickedChanting>(),
             
             (CardModel)ModelDb.Card<AreaChanting>(),
+            (CardModel)ModelDb.Card<BehenianHourglass>(),
             (CardModel)ModelDb.Card<BloodySolstice>(),
             (CardModel)ModelDb.Card<ChainedChanting>(),
             (CardModel)ModelDb.Card<FlammableChakram>(),
