@@ -1,10 +1,9 @@
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
 using Sothis.SothisCode.Cards.Vars;
-using Sothis.SothisCode.Relics;
 
 namespace Sothis.SothisCode.Cards.Common;
 
@@ -15,20 +14,25 @@ public class ScorchingSands : SothisCard
     }
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        (IEnumerable<DynamicVar>)
-        [
-            (DynamicVar) new DamageVar(3M, ValueProp.Move),
-            (DynamicVar) new SoulHeatVar(0M)
-        ];
+    [
+        new CalculationBaseVar(3M),
+        new ExtraDamageVar(1M),
+        new CalculatedDamageVar(ValueProp.Move).WithMultiplier(static (card, _) => PreviewHeat(card.Owner)),
+        new SoulHeatVar(0M)
+    ];
 
-    protected override async Task OnPlay(MegaCrit.Sts2.Core.GameActions.Multiplayer.PlayerChoiceContext choiceContext, CardPlay play)
+    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        ScorchingSands card = this;
         ArgumentNullException.ThrowIfNull(play.Target, "cardPlay.Target");
-        int heat = await TryUseDistortion(GetSoulHeat().Amount);
-        int damage = card.DynamicVars.Damage.IntValue + heat;
-        await DamageCmd.Attack(damage).FromCard((CardModel) card, play).Targeting(play.Target).WithHitFx("vfx/vfx_attack_slash").Execute(choiceContext);
+        // Snapshot the unmodified hit before spending the last stack of Distortion.
+        decimal damage = DynamicVars.CalculatedDamage.Calculate(play.Target);
+        await ConsumeDistortion();
+        await DamageCmd.Attack(damage)
+            .FromCard(this, play)
+            .Targeting(play.Target)
+            .WithHitFx("vfx/vfx_attack_slash")
+            .Execute(choiceContext);
     }
 
-    protected override void OnUpgrade() => this.DynamicVars.Damage.UpgradeValueBy(2M);
+    protected override void OnUpgrade() => DynamicVars.CalculationBase.UpgradeValueBy(2M);
 }

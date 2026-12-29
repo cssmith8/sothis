@@ -13,8 +13,8 @@ public class HourglassMirage : SothisCard
 
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
     protected override IEnumerable<DynamicVar> CanonicalVars => [new SoulHeatVar(10M)];
-    protected override bool ShouldGlowGoldInternal =>
-        GetSoulHeat().Amount >= DynamicVars[SoulHeatVar.Key].IntValue || PlayerHasDistortion();
+    protected override bool ShouldGlowGoldInternal => CombatState != null &&
+        PreviewHeat(Owner) >= DynamicVars[SoulHeatVar.Key].IntValue;
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {

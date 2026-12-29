@@ -6,9 +6,10 @@ using MegaCrit.Sts2.Core.Commands;
 using Sothis.SothisCode.Character;
 using Sothis.SothisCode.Extensions;
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
-using Sothis.SothisCode.Cards.Uncommon;
+using Sothis.SothisCode.Cards.Vars;
 using Sothis.SothisCode.Powers;
 using Sothis.SothisCode.Relics;
 
@@ -18,35 +19,37 @@ namespace Sothis.SothisCode.Cards;
 public abstract class SothisCard(int cost, CardType type, CardRarity rarity, TargetType target) :
     CustomCardModel(cost, type, rarity, target)
 {
-    protected SoulHeat GetSoulHeat()
+    protected SoulHeat GetSoulHeat() => CombatSoulHeat.For(Owner);
+
+    // Begin counting before the first hit, even if the Heat card is still in the draw pile.
+    public override Task BeforeCombatStart()
     {
-        foreach (RelicModel relic in this.Owner.Relics)
-        {
-            if (relic is not SoulHeat soulHeat) continue;
-            return soulHeat;
-        }
-        return new SoulHeat();
+        if (CombatState != null && DynamicVars.ContainsKey(SoulHeatVar.Key))
+            GetSoulHeat();
+        return Task.CompletedTask;
     }
 
-    protected async Task<int> TryUseDistortion(int heat)
+    public override Task AfterCardChangedPiles(CardModel card, PileType oldPileType, AbstractModel? clonedBy)
     {
-        foreach (PowerModel power in this.Owner.Creature.Powers)
-        {
-            if (power is not Distortion distortion) continue;
-            await PowerCmd.Decrement((PowerModel) distortion);
-            return 10;
-        }
-        return heat;
+        if (card == this && CombatState != null && DynamicVars.ContainsKey(SoulHeatVar.Key))
+            GetSoulHeat();
+        return Task.CompletedTask;
     }
-    
-    protected bool PlayerHasDistortion()
+
+    private const int DistortedHeat = 10;
+
+    protected static int PreviewHeat(Player player) =>
+        player.Creature.HasPower<Distortion>() ? DistortedHeat : CombatSoulHeat.AmountFor(player);
+
+    protected async Task<int> TryUseDistortion(int heat) =>
+        await ConsumeDistortion() ? DistortedHeat : heat;
+
+    protected async Task<bool> ConsumeDistortion()
     {
-        foreach (PowerModel power in this.Owner.Creature.Powers)
-        {
-            if (power is not Distortion distortion) continue;
-            return true;
-        }
-        return false;
+        if (Owner.Creature.GetPower<Distortion>() is not { } distortion)
+            return false;
+        await PowerCmd.Decrement(distortion);
+        return true;
     }
 
     protected async Task GainSandsOfTime(PlayerChoiceContext choiceContext, int amount)

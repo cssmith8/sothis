@@ -1,5 +1,6 @@
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
@@ -28,37 +29,34 @@ public class DuneSurfing : SothisCard
             (DynamicVar) new SoulHeatVar(7M)
         ];
 
-    protected override async Task OnPlay(MegaCrit.Sts2.Core.GameActions.Multiplayer.PlayerChoiceContext choiceContext, CardPlay play)
+    private int Threshold => DynamicVars[SoulHeatVar.Key].IntValue;
+
+    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        DuneSurfing card = this;
         SoulHeat soulHeat = GetSoulHeat();
         int heat = await TryUseDistortion(soulHeat.Amount);
-        if (heat >= card.DynamicVars[SoulHeatVar.Key].IntValue)
+        if (heat >= Threshold)
         {
-            await CardPileCmd.Draw(choiceContext, 3M, card.Owner);
-            await PlayerCmd.GainEnergy(2M, card.Owner);
+            await CardPileCmd.Draw(choiceContext, 3M, Owner);
+            await PlayerCmd.GainEnergy(2M, Owner);
             soulHeat.SetSoulHeat(0);
         }
         else
         {
             for (int i = 0; i < 2; i++)
             {
-                CardModel corruption = card.CardScope!.CreateCard<Corruption>(card.Owner);
-                await CardPileCmd.AddGeneratedCardToCombat(corruption, PileType.Draw, card.Owner);
+                CardModel corruption = CardScope!.CreateCard<Corruption>(Owner);
+                await CardPileCmd.AddGeneratedCardToCombat(corruption, PileType.Discard, Owner);
             }
         }
     }
 
-    public override bool HasTurnEndInHandEffect => true;
-
-    protected override async Task OnTurnEndInHand(PlayerChoiceContext choiceContext)
+    public override async Task AfterAutoPostPlayPhaseEntered(PlayerChoiceContext choiceContext, Player player)
     {
-        DuneSurfing cardSource = this;
         // Distortion changes the result of playing the card, not whether it must autoplay.
-        if (GetSoulHeat().Amount >= cardSource.DynamicVars[SoulHeatVar.Key].IntValue)
-            return;
-        await CardCmd.AutoPlay(choiceContext, cardSource, null);
+        if (player == Owner && Pile?.Type == PileType.Hand && GetSoulHeat().Amount < Threshold)
+            await CardCmd.AutoPlay(choiceContext, this, null);
     }
 
-    protected override void OnUpgrade() => this.DynamicVars._vars["SoulHeat"].UpgradeValueBy(-2M);
+    protected override void OnUpgrade() => DynamicVars[SoulHeatVar.Key].UpgradeValueBy(-2M);
 }

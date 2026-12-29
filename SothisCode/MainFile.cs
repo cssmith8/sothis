@@ -2,6 +2,7 @@ using System.Reflection;
 using Godot;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Modding;
+using Sothis.SothisCode.Relics;
 
 namespace Sothis.SothisCode;
 
@@ -25,5 +26,6 @@ public partial class MainFile : Node
         Harmony harmony = new(ModId);
 
         harmony.PatchAll(assembly);
+        ModHelper.SubscribeForCombatStateHooks(ModId, CombatSoulHeat.ActiveHooks);
     }
 }

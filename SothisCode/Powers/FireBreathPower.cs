@@ -25,6 +25,6 @@ public class FireBreathPower : SothisPower
         // An untargeted attack preview has no creature yet. HP loss must not gain the bonus.
         if (target == null && !props.IsPoweredAttack())
             return 0M;
-        return Owner.Player?.GetRelic<SoulHeat>()?.Amount >= Threshold ? Amount : 0M;
+        return CombatSoulHeat.AmountFor(Owner.Player) >= Threshold ? Amount : 0M;
     }
 }

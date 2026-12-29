@@ -1,6 +1,8 @@
 using BaseLib.Patches.Content;
 using Godot;
 using HarmonyLib;
+using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Models;
@@ -56,6 +58,22 @@ class ShowMultiCreatureTargetingVisualsPatch
 }
 
 // Anyone
+
+[HarmonyPatch(typeof(CardCmd), nameof(CardCmd.AutoPlay))]
+static class AnyoneAutoPlayPatch
+{
+    public static void Prefix(CardModel card, ref Creature? target)
+    {
+        if (target != null || card.TargetType != CustomTargetType.Anyone ||
+            CombatManager.Instance.IsOverOrEnding || card.Owner.Creature.IsDead)
+            return;
+
+        // A generated card can be autoplayed before it has a pile of its own.
+        var combat = card.CombatState ?? card.Owner.Creature.CombatState;
+        if (combat != null)
+            target = card.Owner.RunState.Rng.CombatTargets.NextItem(combat.Creatures.Where(card.IsValidTarget));
+    }
+}
 
 /// <summary>
 /// Redirects mouse-based card targeting when the 'Anyone' target type is detected.

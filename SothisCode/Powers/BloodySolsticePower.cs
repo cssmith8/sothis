@@ -67,22 +67,10 @@ public class BloodySolsticePower : SothisPower
             return;
 
         // The player survives only if their Soul Heat is exactly 7.
-        if (GetSoulHeatAmount() == 7)
+        if (CombatSoulHeat.AmountFor(Owner.Player) == 7)
             return;
 
         bloodySolsticePower.Flash();
         await CreatureCmd.Kill(this.Owner);
-    }
-
-    private int GetSoulHeatAmount()
-    {
-        if (!this.Owner.IsPlayer || this.Owner.Player == null)
-            return 0;
-        foreach (RelicModel relic in this.Owner.Player.Relics)
-        {
-            if (relic is SoulHeat soulHeat)
-                return soulHeat.Amount;
-        }
-        return 0;
     }
 }

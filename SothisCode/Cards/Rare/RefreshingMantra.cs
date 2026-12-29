@@ -38,14 +38,9 @@ public class RefreshingMantra : SothisCard
         }
         soulHeat.SetSoulHeat(0);
     }
-    protected override bool ShouldGlowGoldInternal
-    {
-        get
-        {
-            SoulHeat soulHeat = GetSoulHeat();
-            return (soulHeat.Amount >= this.DynamicVars._vars["SoulHeat"].IntValue) || this.PlayerHasDistortion();
-        }
-    }
+
+    protected override bool ShouldGlowGoldInternal => CombatState != null &&
+        PreviewHeat(Owner) >= DynamicVars[SoulHeatVar.Key].IntValue;
 
     protected override void OnUpgrade() => this.DynamicVars._vars["SoulHeat"].UpgradeValueBy(-2M);
 }
