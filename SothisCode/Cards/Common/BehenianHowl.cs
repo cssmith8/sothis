@@ -17,7 +17,8 @@ public class BehenianHowl : SothisCard
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         (IEnumerable<DynamicVar>)
         [
-            (DynamicVar) new DynamicVar("Stacks", 2M)
+            (DynamicVar) new DynamicVar("Stacks", 2M),
+            (DynamicVar) new SoulHeatVar(0M)
         ];
 
     protected override async Task OnPlay(MegaCrit.Sts2.Core.GameActions.Multiplayer.PlayerChoiceContext choiceContext, CardPlay play)
