@@ -6,6 +6,7 @@ using MegaCrit.Sts2.Core.Commands;
 using Sothis.SothisCode.Character;
 using Sothis.SothisCode.Extensions;
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using Sothis.SothisCode.Cards.Uncommon;
 using Sothis.SothisCode.Powers;
@@ -46,6 +47,27 @@ public abstract class SothisCard(int cost, CardType type, CardRarity rarity, Tar
             return true;
         }
         return false;
+    }
+
+    protected async Task GainSandsOfTime(PlayerChoiceContext choiceContext, int amount)
+    {
+        var self = Owner.Creature;
+        int current = self.GetPower<SandsOfTime>()?.Amount ?? 0;
+        int gain = Math.Min(amount, SandsOfTime.MaxStacks - current);
+        if (gain > 0)
+            await PowerCmd.Apply<SandsOfTime>(choiceContext, self, gain, self, this);
+    }
+
+    protected async Task ApplyAfflictionToSelfAndEnemies(PlayerChoiceContext choiceContext, decimal amount)
+    {
+        var self = Owner.Creature;
+        await PowerCmd.Apply<AfflictionAlly>(choiceContext, self, amount, self, this);
+        // Soul Stigma can kill an enemy while these applications resolve.
+        foreach (var enemy in CombatState!.HittableEnemies.ToArray())
+        {
+            if (enemy.IsAlive)
+                await PowerCmd.Apply<AfflictionEnemy>(choiceContext, enemy, amount, self, this);
+        }
     }
     
     public virtual bool isChantingCard => false;

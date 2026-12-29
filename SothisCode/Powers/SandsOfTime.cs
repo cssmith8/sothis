@@ -10,6 +10,8 @@ namespace Sothis.SothisCode.Powers;
 
 public class SandsOfTime : SothisPower
 {
+    public const int MaxStacks = 50;
+
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
     
@@ -58,9 +60,9 @@ public class SandsOfTime : SothisPower
     public override async Task AfterApplied(Creature? applier, CardModel? cardSource)
     {
         MegaCrit.Sts2.Core.Logging.Log.Info("Applied SandsOfTime");
-        if (Amount > 50)
+        if (Amount > MaxStacks)
         {
-            await PowerCmd.ModifyAmount(new ThrowingPlayerChoiceContext(), this, 50M - Amount, null, null);
+            await PowerCmd.ModifyAmount(new ThrowingPlayerChoiceContext(), this, MaxStacks - Amount, null, null);
         }
     }
 }

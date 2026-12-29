@@ -25,16 +25,7 @@ public class QuicksandDance : SothisCard
         QuicksandDance card = this;
         int chanting = card.Owner.Creature.GetPower<Chanting>()?.Amount ?? 0;
 
-        if (chanting > 0)
-        {
-            int current = card.Owner.Creature.GetPower<SandsOfTime>()?.Amount ?? 0;
-            int amount = Math.Min(chanting, Math.Max(0, 50 - current));
-            if (amount > 0)
-            {
-                await PowerCmd.Apply<SandsOfTime>(choiceContext, card.Owner.Creature, amount, card.Owner.Creature, (CardModel) card);
-            }
-        }
-
+        await GainSandsOfTime(choiceContext, chanting);
         await PowerCmd.Apply<Chanting>(choiceContext, card.Owner.Creature, card.DynamicVars["Chanting"].BaseValue, card.Owner.Creature, (CardModel) card);
     }
 

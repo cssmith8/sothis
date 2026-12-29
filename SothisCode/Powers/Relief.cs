@@ -13,6 +13,28 @@ public class Relief : SothisPower
 {
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
+
+    public static async Task Trigger(PlayerChoiceContext choiceContext, Creature target)
+    {
+        if (target.GetPower<ReliefAlly>() is { Amount: > 0 } ally)
+        {
+            ally.Flash();
+            await CreatureCmd.GainBlock(target, ally.Amount, ValueProp.Unpowered, null);
+            await PowerCmd.Decrement(ally);
+        }
+        if (target.GetPower<ReliefEnemy>() is { Amount: > 0 } enemy)
+        {
+            enemy.Flash();
+            await CreatureCmd.Damage(choiceContext, target, enemy.Amount, ValueProp.Unpowered, target);
+            await PowerCmd.Decrement(enemy);
+        }
+        if (target.GetPower<Relief>() is { Amount: > 0 } relief)
+        {
+            relief.Flash();
+            await CreatureCmd.GainBlock(target, relief.Amount, ValueProp.Unpowered, null);
+            await PowerCmd.Decrement(relief);
+        }
+    }
     
     public override async Task BeforeSideTurnEndEarly(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
     {

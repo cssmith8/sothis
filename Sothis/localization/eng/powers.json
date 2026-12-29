@@ -52,5 +52,11 @@
   "SOTHIS-INNER_WARMTH_POWER.title": "Inner Warmth",
   "SOTHIS-BLOODY_SOLSTICE_POWER.description": "Deal double damage and apply double [gold]Relief[/gold]. Decrease [gold]Bloody Solstice[/gold] by 1 every turn. When [gold]Bloody Solstice[/gold] drops to zero, [red]die[/red] if [gold]Soul Heat[/gold] is not exactly [blue]7[/blue].",
   "SOTHIS-BLOODY_SOLSTICE_POWER.smartDescription": "Deal double damage and apply double [gold]Relief[/gold]. Decrease [gold]Bloody Solstice[/gold] by [blue]1[/blue] every turn. When [gold]Bloody Solstice[/gold] drops to zero, [red]die[/red] if [gold]Soul Heat[/gold] is not exactly [blue]7[/blue].",
-  "SOTHIS-BLOODY_SOLSTICE_POWER.title": "Bloody Solstice"
+  "SOTHIS-BLOODY_SOLSTICE_POWER.title": "Bloody Solstice",
+  "SOTHIS-FIRE_BREATH_POWER.title": "Fire Breath",
+  "SOTHIS-FIRE_BREATH_POWER.description": "Deal additional damage while you have at least [blue]10[/blue] [gold]Soul Heat[/gold].",
+  "SOTHIS-FIRE_BREATH_POWER.smartDescription": "While you have at least [blue]10[/blue] [gold]Soul Heat[/gold], deal [blue]{Amount}[/blue] additional damage.",
+  "SOTHIS-SOUL_STIGMA_POWER.title": "Soul Stigma",
+  "SOTHIS-SOUL_STIGMA_POWER.description": "Whenever you apply [gold]Affliction[/gold], deal damage to a random enemy.",
+  "SOTHIS-SOUL_STIGMA_POWER.smartDescription": "Whenever you apply [gold]Affliction[/gold], deal [blue]{Amount}[/blue] damage to a random enemy."
 }
