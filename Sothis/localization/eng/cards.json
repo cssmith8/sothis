@@ -84,7 +84,7 @@
   "SOTHIS-RESTORING_FLAMES.title": "Restoring Flames",
   "SOTHIS-RESTORING_FLAMES.description": "Gain {Block:diff()} [gold]Block[/gold] and {Energy:energyIcons()}. Apply {Affliction:diff()} [gold]Affliction[/gold] to yourself.",
   "SOTHIS-SPIRITUAL_BURST.title": "Spiritual Burst",
-  "SOTHIS-SPIRITUAL_BURST.description": "{SoulHeat:diff()}+ [gold]Soul Heat[/gold]: Gain {Block:diff()} [gold]Block[/gold] and deal {Damage:diff()} damage to ALL enemies.\nElse: Lose {HpLoss:diff()} HP.\nAt the end of your turn, if you have less than {SoulHeat:diff()} [gold]Soul Heat[/gold], play this card.",
+  "SOTHIS-SPIRITUAL_BURST.description": "{SoulHeat:diff()}+ [gold]Soul Heat[/gold]: Gain {Block:diff()} [gold]Block[/gold] and deal {Damage:diff()} damage to ALL enemies.\nElse: Lose {HpLoss:diff()} HP.\nAt the end of your turn, if [gold]Soul Heat[/gold] is not {SoulHeat:diff()}+, play this card.",
   "SOTHIS-SHAMANIC_DOMINATION.title": "Shamanic Domination",
   "SOTHIS-SHAMANIC_DOMINATION.description": "[gold]Stun[/gold] ALL enemies. Apply {Affliction:diff()} [gold]Affliction[/gold] to yourself and ALL enemies.",
   "SOTHIS-SEARING_RITUAL.title": "Searing Ritual",
