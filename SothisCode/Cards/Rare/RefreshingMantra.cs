@@ -36,7 +36,7 @@ public class RefreshingMantra : SothisCard
         {
             await CardPileCmd.Add(cards, PileType.Discard, clonedBy: card);
         }
-        soulHeat.ResetSoulHeat();
+        soulHeat.SetSoulHeat(0);
     }
     protected override bool ShouldGlowGoldInternal
     {

@@ -32,7 +32,8 @@ public class DuneSurfing : SothisCard
     {
         DuneSurfing card = this;
         SoulHeat soulHeat = GetSoulHeat();
-        if (soulHeat.Amount >= card.DynamicVars._vars["SoulHeat"].IntValue)
+        int heat = await TryUseDistortion(soulHeat.Amount);
+        if (heat >= card.DynamicVars[SoulHeatVar.Key].IntValue)
         {
             await CardPileCmd.Draw(choiceContext, 3M, card.Owner);
             await PlayerCmd.GainEnergy(2M, card.Owner);
@@ -53,7 +54,8 @@ public class DuneSurfing : SothisCard
     protected override async Task OnTurnEndInHand(PlayerChoiceContext choiceContext)
     {
         DuneSurfing cardSource = this;
-        if (GetSoulHeat().Amount >= cardSource.DynamicVars._vars["SoulHeat"].IntValue)
+        // Distortion changes the result of playing the card, not whether it must autoplay.
+        if (GetSoulHeat().Amount >= cardSource.DynamicVars[SoulHeatVar.Key].IntValue)
             return;
         await CardCmd.AutoPlay(choiceContext, cardSource, null);
     }

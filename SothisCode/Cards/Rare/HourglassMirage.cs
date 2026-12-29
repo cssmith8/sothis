@@ -23,7 +23,7 @@ public class HourglassMirage : SothisCard
             return;
 
         await PowerCmd.Apply<ExtraTurnPower>(choiceContext, Owner.Creature, 1M, Owner.Creature, this);
-        heat.ResetSoulHeat();
+        heat.SetSoulHeat(0);
         PlayerCmd.EndTurn(Owner, canBackOut: false);
     }
 

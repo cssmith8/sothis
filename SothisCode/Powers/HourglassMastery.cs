@@ -24,17 +24,18 @@ public class HourglassMastery : SothisPower
         }
     }
 
-    public override async Task BeforeCardPlayed(CardPlay cardPlay)
+    public override Task BeforeCardPlayed(CardPlay cardPlay)
     {
-        Active = true;
-        
+        if (cardPlay.Player == Owner.Player)
+            Active = true;
+        return Task.CompletedTask;
     }
 
     public override async Task AfterCardPlayedLate(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        if (!Active) return;
+        if (cardPlay.Player != Owner.Player || !Active) return;
         this.Flash();
-        CardModel clone = cardPlay.Card.CreateClone();
+        CardModel clone = cardPlay.Card.CreateCloneForPlayer(cardPlay.Player);
         CardCmd.ApplyKeyword(clone, CardKeyword.Exhaust);
         CardCmd.ApplyKeyword(clone, CardKeyword.Ethereal);
         clone.EnergyCost.SetUntilPlayed(0);

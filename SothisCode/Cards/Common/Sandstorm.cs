@@ -27,7 +27,7 @@ public class Sandstorm : SothisCard
                 .WithHitFx("vfx/vfx_attack_slash")
                 .Execute(choiceContext);
         }
-        heat.ResetSoulHeat();
+        heat.SetSoulHeat(0);
     }
 
     protected override void OnUpgrade() => AddKeyword(CardKeyword.Retain);

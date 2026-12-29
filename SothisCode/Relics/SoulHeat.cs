@@ -114,8 +114,8 @@ public class SoulHeat : SothisRelic
         Creature? applier,
         CardModel? cardSource)
     {
-        SoulHeat soulHeat = this;
-        if (power is not (ReliefAlly or ReliefEnemy) || amount <= 0) return Task.CompletedTask;
+        if (applier != Owner.Creature || amount <= 0 || power is not (ReliefAlly or ReliefEnemy or Relief))
+            return Task.CompletedTask;
         Amount++;
         return Task.CompletedTask;
     }

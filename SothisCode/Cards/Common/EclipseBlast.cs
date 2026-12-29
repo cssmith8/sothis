@@ -26,7 +26,8 @@ public class EclipseBlast : SothisCard
     protected override async Task OnPlay(MegaCrit.Sts2.Core.GameActions.Multiplayer.PlayerChoiceContext choiceContext, CardPlay play)
     {
         EclipseBlast card = this;
-        if (GetSoulHeat().Amount % 2 != 0)
+        int heat = await TryUseDistortion(GetSoulHeat().Amount);
+        if (heat % 2 != 0)
         {
             ArgumentNullException.ThrowIfNull(play.Target, "cardPlay.Target");
             await DamageCmd.Attack(card.DynamicVars.Damage.BaseValue).FromCard((CardModel) card, play).Targeting(play.Target).WithHitFx("vfx/vfx_attack_slash").Execute(choiceContext);

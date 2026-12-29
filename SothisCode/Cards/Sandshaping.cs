@@ -24,7 +24,8 @@ public class Sandshaping : SothisCard
     protected override async Task OnPlay(MegaCrit.Sts2.Core.GameActions.Multiplayer.PlayerChoiceContext choiceContext, CardPlay play)
     {
         Sandshaping card = this;
-        if (GetSoulHeat().Amount % 2 == 0)
+        int heat = await TryUseDistortion(GetSoulHeat().Amount);
+        if (heat % 2 == 0)
         {
             ArgumentNullException.ThrowIfNull(card.CombatState);
             await DamageCmd.Attack(card.DynamicVars.Damage.BaseValue).FromCard((CardModel) card, play).TargetingRandomOpponents(card.CombatState).WithHitFx("vfx/vfx_attack_slash").Execute(choiceContext);
