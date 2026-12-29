@@ -11,3 +11,4 @@ packages/
 *.user
 Directory.Build.props
 AGENTS.md
+/Sothis/images/**/debug.log
