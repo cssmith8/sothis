@@ -1,4 +1,7 @@
 using BaseLib.Abstracts;
+using BaseLib.BaseLibScenes;
+using BaseLib.Patches.UI;
+using Godot;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Models;
@@ -12,8 +15,30 @@ public sealed class CombatSoulHeat : BasicCustomResource
 
     public CombatSoulHeat() : base("SOTHIS-SOUL_HEAT") { }
 
-    public override string TexturePath => $"{MainFile.ResPath}/images/powers/inner_warmth.png";
+    public override string TexturePath => SoulHeat.IconFor(Amount);
     public override bool ShouldShowDisplay() => _heat != null;
+
+    public override void RegisterResourceVisuals<T>()
+    {
+        ExtraCombatUi.RegisterCombatUiElement((ui, player, _) =>
+        {
+            if (player.PlayerCombatState is not { } state || player.GetRelic<SoulHeat>() != null)
+                return null;
+
+            var resource = CustomResources<CombatSoulHeat>.Get(state);
+            // BaseLib takes a single texture. Keep the wrapper local to this player's display.
+            var icon = new AtlasTexture { Atlas = GD.Load<Texture2D>(resource.TexturePath) };
+            var display = NAdditionalResourceDisplay.Create<CombatSoulHeat>(player, resource, icon);
+            display.DisplayAmountChanged += (_, amount) =>
+            {
+                string path = SoulHeat.IconFor(amount);
+                if (icon.Atlas.ResourcePath != path)
+                    icon.Atlas = GD.Load<Texture2D>(path);
+            };
+            ui.AddChild(display);
+            return display;
+        }, ExtraCombatUi.CombatUiPositioning.AroundEnergy);
+    }
 
     public static SoulHeat For(Player player)
     {

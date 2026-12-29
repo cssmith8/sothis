@@ -1,11 +1,12 @@
-using BaseLib.Extensions;
+using HarmonyLib;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
-using MegaCrit.Sts2.Core.Models.Cards;
+using MegaCrit.Sts2.Core.Nodes.Relics;
+using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.ValueProps;
 using Sothis.SothisCode.Powers;
 
@@ -14,6 +15,14 @@ namespace Sothis.SothisCode.Relics;
 public class SoulHeat : SothisRelic
 {
     public override RelicRarity Rarity => RelicRarity.Starter;
+
+    private const string IconRoot = MainFile.ResPath + "/images/relics";
+    private static int IconLevel(int amount) => Math.Clamp(amount, 0, 10);
+    internal static string IconFor(int amount) => $"{IconRoot}/soul_heat_{IconLevel(amount)}.png";
+
+    public override string PackedIconPath => IconFor(Amount);
+    protected override string PackedIconOutlinePath => $"{IconRoot}/soul_heat_{IconLevel(Amount)}_outline.png";
+    protected override string BigIconPath => $"{IconRoot}/big/soul_heat_{IconLevel(Amount)}.png";
 
     private int _amount;
     
@@ -25,8 +34,10 @@ public class SoulHeat : SothisRelic
         private set
         {
             this.AssertMutable();
-            this._amount = value;
-            this.UpdateDisplay();
+            if (IconLevel(_amount) != IconLevel(value))
+                RelicIconChanged(); // Invalidate the game's cached inspection image.
+            _amount = value;
+            InvokeDisplayAmountChanged();
         }
     }
     
@@ -63,14 +74,15 @@ public class SoulHeat : SothisRelic
         Amount = amountToReset;
     }
     
-    private void UpdateDisplay()
-    {
-        this.InvokeDisplayAmountChanged();
-    }
-    
     public override Task BeforeCombatStart()
     {
         this.ResetSoulHeat();
+        return Task.CompletedTask;
+    }
+
+    public override Task AfterCombatEnd(CombatRoom room)
+    {
+        Amount = 0;
         return Task.CompletedTask;
     }
     
@@ -118,5 +130,17 @@ public class SoulHeat : SothisRelic
             return Task.CompletedTask;
         Amount++;
         return Task.CompletedTask;
+    }
+}
+
+// The inventory's normal amount handler only updates the number, not the artwork.
+[HarmonyPatch(typeof(NRelicInventoryHolder), nameof(NRelicInventoryHolder.OnDisplayAmountChanged))]
+internal static class SoulHeatIconPatch
+{
+    private static void Postfix(NRelicInventoryHolder __instance)
+    {
+        var relic = __instance.Relic;
+        if (relic.Model is SoulHeat heat && relic.IsNodeReady() && relic.Icon.Texture?.ResourcePath != heat.PackedIconPath)
+            relic.Reload();
     }
 }
