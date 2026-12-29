@@ -31,9 +31,9 @@
   "SOTHIS-BEHENIAN_HOURGLASS.title": "Behenian Hourglass",
   "SOTHIS-BEHENIAN_HOWL.description": "Gain {Stacks:diff()} [gold]Sands of Time[/gold] for every [gold]Soul Heat[/gold].",
   "SOTHIS-BEHENIAN_HOWL.title": "Behenian Howl",
-  "SOTHIS-ASTRAL_CALLING.description": "Gain {Block:diff()} [gold]Block[/gold]. Select {Cards:diff()} {Cards:plural:card|cards} from your [gold]Draw Pile[/gold] and put them into your [gold]Hand[/gold].",
+  "SOTHIS-ASTRAL_CALLING.description": "Gain {Block:diff()} [gold]Block[/gold]. Select {Cards:diff()} {Cards:plural:card|cards} from your [gold]Draw Pile[/gold] and put {Cards:plural:it|them} into your [gold]Hand[/gold].",
   "SOTHIS-ASTRAL_CALLING.title": "Astral Calling",
-  "SOTHIS-VOID_SEEK.description": "Deal {Damage:diff()} damage. Select {Cards:diff()} {Cards:plural:card|cards} from your [gold]Discard Pile[/gold] and put them into your [gold]Hand[/gold].",
+  "SOTHIS-VOID_SEEK.description": "Deal {Damage:diff()} damage. Select {Cards:diff()} {Cards:plural:card|cards} from your [gold]Discard Pile[/gold] and put {Cards:plural:it|them} into your [gold]Hand[/gold].",
   "SOTHIS-VOID_SEEK.title": "Void Seek",
   "SOTHIS-REFRESH.description": "Select {Cards:diff()} {Cards:plural:card|cards} from your [gold]Exhaust Pile[/gold] to move into your [gold]Hand[/gold].",
   "SOTHIS-REFRESH.title": "Refresh",
@@ -71,6 +71,6 @@
   "SOTHIS-SOULBURN.title": "Soulburn",
   "SOTHIS-SOUL_INTENSIFIER.description": "{SoulHeat:diff()}+ [gold]Soul Heat[/gold]: Double [gold]Relief[/gold] on any target. Reset [gold]Soul Heat[/gold].",
   "SOTHIS-SOUL_INTENSIFIER.title": "Soul Intensifier",
-  "SOTHIS-DUNE_SURFING.description": "{SoulHeat:diff()}+ [gold]Soul Heat[/gold]: Draw 3 cards, gain 2 energy, and reset [gold]Soul Heat[/gold]. Else: Add 2 [gold]Corruption[/gold] to your draw pile.\nAt the end of your turn, if this is in your [gold]Hand[/gold] and [gold]Soul Heat[/gold] is not {SoulHeat:diff()}+, play this card.",
+  "SOTHIS-DUNE_SURFING.description": "{SoulHeat:diff()}+ [gold]Soul Heat[/gold]: Draw 3 cards, gain {energyPrefix:energyIcons(2)}, and reset [gold]Soul Heat[/gold].\nElse: Add 2 [gold]Corruption[/gold] to your [gold]Draw Pile[/gold].\nAt the end of your turn, if [gold]Soul Heat[/gold] is not {SoulHeat:diff()}+, play this card.",
   "SOTHIS-DUNE_SURFING.title": "Dune Surfing"
 }
