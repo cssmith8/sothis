@@ -23,11 +23,12 @@ public class EclipseBlast : SothisCard
             (DynamicVar) new SoulHeatVar(0M)
         ];
 
+    protected override bool MeetsHeatRequirement(int heat) => heat % 2 != 0;
+
     protected override async Task OnPlay(MegaCrit.Sts2.Core.GameActions.Multiplayer.PlayerChoiceContext choiceContext, CardPlay play)
     {
         EclipseBlast card = this;
-        int heat = await TryUseDistortion(GetSoulHeat().Amount);
-        if (heat % 2 != 0)
+        if (await ResolveHeatRequirement())
         {
             ArgumentNullException.ThrowIfNull(play.Target, "cardPlay.Target");
             await DamageCmd.Attack(card.DynamicVars.Damage.BaseValue).FromCard((CardModel) card, play).Targeting(play.Target).WithHitFx("vfx/vfx_attack_slash").Execute(choiceContext);

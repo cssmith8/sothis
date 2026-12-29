@@ -38,8 +38,25 @@ public abstract class SothisCard(int cost, CardType type, CardRarity rarity, Tar
 
     private const int DistortedHeat = 10;
 
-    protected static int PreviewHeat(Player player) =>
+    protected static int EffectiveHeat(Player player) =>
         player.Creature.HasPower<Distortion>() ? DistortedHeat : CombatSoulHeat.AmountFor(player);
+
+    protected override bool ShouldGlowGoldInternal =>
+        CombatState != null && DynamicVars.ContainsKey(SoulHeatVar.Key) && MeetsHeatRequirement(EffectiveHeat(Owner));
+
+    protected virtual bool MeetsHeatRequirement(int heat)
+    {
+        // Zero is a tooltip-only variable on cards that scale with Heat or mention it.
+        int required = DynamicVars[SoulHeatVar.Key].IntValue;
+        return required > 0 && heat >= required;
+    }
+
+    protected async Task<bool> ResolveHeatRequirement()
+    {
+        bool met = MeetsHeatRequirement(EffectiveHeat(Owner));
+        await ConsumeDistortion();
+        return met;
+    }
 
     protected async Task<int> TryUseDistortion(int heat) =>
         await ConsumeDistortion() ? DistortedHeat : heat;

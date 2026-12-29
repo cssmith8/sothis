@@ -6,7 +6,6 @@ using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using Sothis.SothisCode.Cards.Vars;
-using Sothis.SothisCode.Relics;
 using Corruption = Sothis.SothisCode.Cards.Corruption;
 
 namespace Sothis.SothisCode.Cards.Uncommon;
@@ -29,17 +28,13 @@ public class DuneSurfing : SothisCard
             (DynamicVar) new SoulHeatVar(7M)
         ];
 
-    private int Threshold => DynamicVars[SoulHeatVar.Key].IntValue;
-
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        SoulHeat soulHeat = GetSoulHeat();
-        int heat = await TryUseDistortion(soulHeat.Amount);
-        if (heat >= Threshold)
+        if (await ResolveHeatRequirement())
         {
             await CardPileCmd.Draw(choiceContext, 3M, Owner);
             await PlayerCmd.GainEnergy(2M, Owner);
-            soulHeat.SetSoulHeat(0);
+            GetSoulHeat().SetSoulHeat(0);
         }
         else
         {
@@ -54,7 +49,7 @@ public class DuneSurfing : SothisCard
     public override async Task AfterAutoPostPlayPhaseEntered(PlayerChoiceContext choiceContext, Player player)
     {
         // Distortion changes the result of playing the card, not whether it must autoplay.
-        if (player == Owner && Pile?.Type == PileType.Hand && GetSoulHeat().Amount < Threshold)
+        if (player == Owner && Pile?.Type == PileType.Hand && !MeetsHeatRequirement(GetSoulHeat().Amount))
             await CardCmd.AutoPlay(choiceContext, this, null);
     }
 

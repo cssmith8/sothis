@@ -17,7 +17,7 @@ public class ScorchingSands : SothisCard
     [
         new CalculationBaseVar(3M),
         new ExtraDamageVar(1M),
-        new CalculatedDamageVar(ValueProp.Move).WithMultiplier(static (card, _) => PreviewHeat(card.Owner)),
+        new CalculatedDamageVar(ValueProp.Move).WithMultiplier(static (card, _) => EffectiveHeat(card.Owner)),
         new SoulHeatVar(0M)
     ];
 

@@ -3,7 +3,6 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using Sothis.SothisCode.Cards.Vars;
-using Sothis.SothisCode.Relics;
 
 namespace Sothis.SothisCode.Cards.Rare;
 
@@ -25,9 +24,7 @@ public class RefreshingMantra : SothisCard
     protected override async Task OnPlay(MegaCrit.Sts2.Core.GameActions.Multiplayer.PlayerChoiceContext choiceContext, CardPlay play)
     {
         RefreshingMantra card = this;
-        SoulHeat soulHeat = GetSoulHeat();
-        int heat = await TryUseDistortion(soulHeat.Amount);
-        if (heat < card.DynamicVars._vars["SoulHeat"].IntValue)
+        if (!await ResolveHeatRequirement())
             return;
 
         CardPile exhaustPile = PileType.Exhaust.GetPile(card.Owner);
@@ -36,11 +33,8 @@ public class RefreshingMantra : SothisCard
         {
             await CardPileCmd.Add(cards, PileType.Discard, clonedBy: card);
         }
-        soulHeat.SetSoulHeat(0);
+        GetSoulHeat().SetSoulHeat(0);
     }
 
-    protected override bool ShouldGlowGoldInternal => CombatState != null &&
-        PreviewHeat(Owner) >= DynamicVars[SoulHeatVar.Key].IntValue;
-
-    protected override void OnUpgrade() => this.DynamicVars._vars["SoulHeat"].UpgradeValueBy(-2M);
+    protected override void OnUpgrade() => DynamicVars[SoulHeatVar.Key].UpgradeValueBy(-2M);
 }

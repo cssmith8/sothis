@@ -30,10 +30,10 @@ public class GhastlyFire : SothisCard
     {
         GhastlyFire card = this;
         SoulHeat soulHeat = GetSoulHeat();
-        int heat = await TryUseDistortion(soulHeat.Amount);
+        bool applyRelief = await ResolveHeatRequirement();
         ArgumentNullException.ThrowIfNull(play.Target, "cardPlay.Target");
         await CreatureCmd.TriggerAnim(card.Owner.Creature, "Cast", card.Owner.Character.CastAnimDelay);
-        if (heat >= card.DynamicVars._vars["SoulHeat"].BaseValue)
+        if (applyRelief)
         {
             if (play.Target.Side == CombatSide.Enemy)
             {

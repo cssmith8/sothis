@@ -5,7 +5,6 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using Sothis.SothisCode.Cards.Vars;
 using Sothis.SothisCode.Powers;
-using Sothis.SothisCode.Relics;
 
 namespace Sothis.SothisCode.Cards.Uncommon;
 
@@ -30,9 +29,7 @@ public class SoulIntensifier : SothisCard
         SoulIntensifier card = this;
         ArgumentNullException.ThrowIfNull(play.Target, "cardPlay.Target");
 
-        SoulHeat soulHeat = GetSoulHeat();
-        int heat = await TryUseDistortion(soulHeat.Amount);
-        if (heat < card.DynamicVars._vars["SoulHeat"].IntValue)
+        if (!await ResolveHeatRequirement())
             return;
 
         await CreatureCmd.TriggerAnim(card.Owner.Creature, "Cast", card.Owner.Character.CastAnimDelay);
@@ -53,8 +50,8 @@ public class SoulIntensifier : SothisCard
             }
         }
 
-        soulHeat.SetSoulHeat(0);
+        GetSoulHeat().SetSoulHeat(0);
     }
 
-    protected override void OnUpgrade() => this.DynamicVars._vars["SoulHeat"].UpgradeValueBy(-2M);
+    protected override void OnUpgrade() => DynamicVars[SoulHeatVar.Key].UpgradeValueBy(-2M);
 }

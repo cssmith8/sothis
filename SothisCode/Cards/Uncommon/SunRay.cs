@@ -18,15 +18,15 @@ public class SunRay : SothisCard
         (IEnumerable<DynamicVar>)
         [
             (DynamicVar) new DamageVar(38M, ValueProp.Move),
-            (DynamicVar) new SoulHeatVar(2M)
+            (DynamicVar) new SoulHeatVar(10M),
+            new DynamicVar("SoulHeatGain", 2M)
         ];
     
     protected override async Task OnPlay(MegaCrit.Sts2.Core.GameActions.Multiplayer.PlayerChoiceContext choiceContext, CardPlay play)
     {
         SunRay card = this;
         SoulHeat soulHeat = GetSoulHeat();
-        int heat = await TryUseDistortion(soulHeat.Amount);
-        if (heat >= 10)
+        if (await ResolveHeatRequirement())
         {
             ArgumentNullException.ThrowIfNull(play.Target);
             await DamageCmd.Attack(card.DynamicVars.Damage.BaseValue).FromCard((CardModel) card, play).Targeting(play.Target).WithHitFx("vfx/vfx_attack_slash").Execute(choiceContext);
@@ -34,7 +34,7 @@ public class SunRay : SothisCard
         }
         else
         {
-            soulHeat.IncreaseSoulHeat(DynamicVars._vars["SoulHeat"].IntValue);
+            soulHeat.IncreaseSoulHeat(DynamicVars["SoulHeatGain"].IntValue);
             await CreatureCmd.TriggerAnim(card.Owner.Creature, "Cast", card.Owner.Character.CastAnimDelay);
         }
     }
@@ -42,6 +42,6 @@ public class SunRay : SothisCard
     protected override void OnUpgrade()
     {
         DynamicVars.Damage.UpgradeValueBy(10m);
-        DynamicVars._vars["SoulHeat"].UpgradeValueBy(2m);
+        DynamicVars["SoulHeatGain"].UpgradeValueBy(2m);
     }
 }

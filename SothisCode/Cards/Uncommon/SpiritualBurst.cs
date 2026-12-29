@@ -21,12 +21,9 @@ public class SpiritualBurst : SothisCard
         new HpLossVar(2M)
     ];
 
-    private int Threshold => DynamicVars[SoulHeatVar.Key].IntValue;
-
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
-        int heat = await TryUseDistortion(GetSoulHeat().Amount);
-        if (heat < Threshold)
+        if (!await ResolveHeatRequirement())
         {
             await CreatureCmd.Damage(choiceContext, Owner.Creature, DynamicVars.HpLoss.BaseValue,
                 ValueProp.Unblockable | ValueProp.Unpowered | ValueProp.Move, this, play);
@@ -43,7 +40,7 @@ public class SpiritualBurst : SothisCard
 
     public override async Task AfterAutoPostPlayPhaseEntered(PlayerChoiceContext choiceContext, Player player)
     {
-        if (player == Owner && Pile?.Type == PileType.Hand && GetSoulHeat().Amount < Threshold)
+        if (player == Owner && Pile?.Type == PileType.Hand && !MeetsHeatRequirement(GetSoulHeat().Amount))
             await CardCmd.AutoPlay(choiceContext, this, null);
     }
 

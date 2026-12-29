@@ -11,7 +11,7 @@
   "SOTHIS-SCORCHING_SANDS.description": "Deal damage equal to your [gold]Soul Heat[/gold] plus {CalculationBase:diff()}.{InCombat:\n(Deals {CalculatedDamage:diff()} damage)|}",
   "SOTHIS-SCORCHING_SANDS.title": "Scorching Sands",
   "SOTHIS-SANDSHAPING.title": "Sandshaping",
-  "SOTHIS-SUN_RAY.description": "10+ [gold]Soul Heat[/gold]: Deal {Damage:diff()} damage, reset your [gold]Soul Heat[/gold] to 0.\nElse: gain {SoulHeat:diff()} [gold]Soul Heat[/gold].",
+  "SOTHIS-SUN_RAY.description": "{SoulHeat:diff()}+ [gold]Soul Heat[/gold]: Deal {Damage:diff()} damage, reset your [gold]Soul Heat[/gold] to 0.\nElse: gain {SoulHeatGain:diff()} [gold]Soul Heat[/gold].",
   "SOTHIS-SOLAR_LULLABY.description": "Trigger the effects of [gold]Relief[/gold] on all combatants that have any.",
   "SOTHIS-SOLAR_LULLABY.title": "Solar Lullaby",
   "SOTHIS-SUN_RAY.title": "Sun Ray",
